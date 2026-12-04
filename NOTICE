@@ -22,7 +22,9 @@ Two files stay under the Apache License 2.0 (LICENSE-Apache-2.0) until code of J
   two files today (git blame over the earlier history, 19 lines and 107 lines): in make_xdf.py the
   paragraph about labels_en in the module docstring, the choice of labels_en in _axis_xml() and the
   validation of labels_en in check(); in test_tools.py most of the class TestEnglishAxisLabels and the
-  labels_en lines of test_english_field_placement. Copyright of those lines: Jason King, and they are not
+  labels_en lines of test_english_field_placement. Exact lines as of commit e44e49e (they move when the files
+  are edited): tools/make_xdf.py 34-36, 111-112, 279-292; tests/test_tools.py 260, 270-272, 284-324, 327,
+  338-398. Copyright of those lines: Jason King, and they are not
   relicensed here; the rest of the two files is by Rudy Wolf and stays under the same Apache terms, so each
   of the two files is under the Apache License 2.0 as a whole. When the code of Jason King is rewritten,
   the files move to the PolyForm Noncommercial License 1.0.0 and this section goes.
