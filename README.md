@@ -21,8 +21,7 @@
   <img src="https://img.shields.io/badge/XDF%2020C0-1069%20tables%20%2B%20710%20constants-2ea44f" alt="XDF 20C0">
   <a href="https://github.com/therudywolf/gs860-5hp19/actions/workflows/tests.yml"><img src="https://github.com/therudywolf/gs860-5hp19/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
   <img src="https://img.shields.io/badge/docs-EN%20%7C%20RU-brightgreen" alt="Docs">
-  <img src="https://img.shields.io/badge/docs%20%26%20XDF-CC%20BY--SA%204.0-blue" alt="Licence docs">
-  <img src="https://img.shields.io/badge/code-Apache%202.0-blue" alt="Licence code">
+  <img src="https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-blue" alt="Licence: PolyForm Noncommercial 1.0.0">
   <a href="https://boosty.to/therudywolf"><img src="https://img.shields.io/badge/support-Boosty-f15f2c" alt="Support on Boosty"></a>
 </p>
 
@@ -125,7 +124,7 @@ tools/               egs_tables.py, gs860_crc.py, make_xdf.py
 tests/               python3 tests/test_tools.py (GS860_STOCK=stock19x0.bin GS8604_STOCK=stock20c0.bin for the full set)
 assets/              logo
 .github/             issue and pull request templates, funding link
-LICENSE, LICENSE-docs Apache-2.0 for the code, CC BY-SA 4.0 for documents, catalogs and XDF
+LICENSE, LICENSE-Apache-2.0  PolyForm Noncommercial 1.0.0 for the repository; Apache-2.0 for two files (below)
 NOTICE, CITATION.cff  the credit to keep, a ready citation
 SECURITY.md          how to report a dangerous error privately
 ```
@@ -136,28 +135,31 @@ This is hobby reverse engineering of a safety-relevant control unit. It may be i
 
 ### Licence
 
-Use, share and build on everything here, commercially too, **on one condition: credit the author**:
+**[PolyForm Noncommercial License 1.0.0](LICENSE)** (SPDX: `PolyForm-Noncommercial-1.0.0`) for the repository, except the two files below. It is a *source-available* licence, not an open-source one: the documents, catalogs, XDF and code are public and you may use them, but not to make money.
 
-> **rudywolf, https://github.com/therudywolf/gs860-5hp19**
+In plain words (the text of [`LICENSE`](LICENSE) is what counts):
 
-| What | Licence | What the credit means in practice |
-|---|---|---|
-| Code: `tools/`, `tests/` | [Apache License 2.0](LICENSE) | copies and derived tools keep [`NOTICE`](NOTICE) with the credit and say what was changed |
-| Documents, catalogs (`catalog/`), XDF (`xdf/`) | [CC BY-SA 4.0](LICENSE-docs) | copies and adaptations credit the author, link the licence, say what was changed and stay under CC BY-SA 4.0; every XDF carries the licence and the credit in its header: keep them |
+- **You can** read, run, copy, change and share it for any non-commercial purpose: hobby, your own car, study, research, charities, schools, public and government bodies.
+- **Keep the credit.** The line `Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)` goes with every copy and every copy of your changes ([`NOTICE`](NOTICE)), together with the licence text or its URL; say what you changed. Every XDF carries it in its header: keep it.
+- **You cannot** sell it, build it into a paid product or service, or use it in a business (a paid tune built on these files, for example). Anything beyond the licence: write to me, contacts above.
+
+**Two files are still under Apache-2.0.** `tools/make_xdf.py` and `tests/test_tools.py` hold code by Jason King (KingAI) that came in under Apache-2.0 with his pull request. Until it is rewritten, these two files stay under the [Apache License 2.0](LICENSE-Apache-2.0) ([`NOTICE`](NOTICE) says what exactly is his). The XDF files are the output of the tool, not a part of it, and are under PolyForm Noncommercial like the catalogs and the documents.
 
 The WOLF4X name and logo are not licensed for reuse; firmware of Bosch, ZF, Siemens and BMW is not part of this repository ([`NOTICE`](NOTICE)). GitHub offers a ready citation under "Cite this repository" ([`CITATION.cff`](CITATION.cff)).
+
+**Earlier versions.** Until 3 December 2026 this repository was distributed under Apache-2.0 (code) and CC BY-SA 4.0 (documents, catalogs, XDF). The change takes nothing back: copies obtained before it stay under those licences for whoever holds them. The texts as they were are in the history; the last commit under them is [`384dd4f`](https://github.com/therudywolf/gs860-5hp19/tree/384dd4f1e063730a0d2719faea8b248a7a1dc2ee).
 
 ### Credits
 
 The [MS4X wiki](https://www.ms4x.net): the reference for the engine side and the source of the factory reference files. [TunerPro RT](https://www.tunerpro.net): the calibration editor and the XDF format. Everyone who asked awkward questions and shared dumps: they forced the lockup module, the gate and the warm-up program to be read to the end.
 
-Jason King (KingAI, [@KingAiCodeForge](https://github.com/KingAiCodeForge)): his questions about the 19D0 axes and the RAM writers led to a mis-modelled object, wrong "no reader" notes and the converter torque ratio (19D0 catalog v3.3, document 10 §9); the hashes of his own Alpina B3 19C0 and SP-Daten 19C0 KA20 images confirmed the reference files independently; the field-placement part of his catalog guard became `test_english_field_placement`; his pull request added `labels_en`, the English labels of table axes.
+Jason King (KingAI, [@KingAiCodeForge](https://github.com/KingAiCodeForge)): his questions about the 19D0 axes and the RAM writers led to a mis-modelled object, wrong "no reader" notes and the converter torque ratio (19D0 catalog v3.3, document 10 §9); the hashes of his own Alpina B3 19C0 and SP-Daten 19C0 KA20 images confirmed the reference files independently; the field-placement part of his catalog guard became `test_english_field_placement`; his pull request added the optional `labels_en` for table axes (the code in `tools/make_xdf.py` and `tests/test_tools.py`, which stay under Apache-2.0: see Licence).
 
 AI tools were used for parts of the disassembly, cross-checking and writing. Every number in these documents was verified against the binaries.
 
 ### Support the work
 
-Unpaid hobby research: dumps read by hand, code disassembled instruction by instruction, every finding checked against the code and, wherever possible, on a real car, including the mistakes, which are documented too. Everything here stays free and open. If it saved you time, money or a gearbox, support it on **[Boosty: boosty.to/therudywolf](https://boosty.to/therudywolf)**.
+Unpaid hobby research: dumps read by hand, code disassembled instruction by instruction, every finding checked against the code and, wherever possible, on a real car, including the mistakes, which are documented too. Everything here stays free to read and to use non-commercially. If it saved you time, money or a gearbox, support it on **[Boosty: boosty.to/therudywolf](https://boosty.to/therudywolf)**.
 
 ### Custom work
 
@@ -254,7 +256,7 @@ tools/               egs_tables.py, gs860_crc.py, make_xdf.py
 tests/               python3 tests/test_tools.py (GS860_STOCK=stock19x0.bin GS8604_STOCK=stock20c0.bin для полного набора)
 assets/              логотип
 .github/             шаблоны issue и pull request, ссылка на поддержку
-LICENSE, LICENSE-docs Apache-2.0 на код, CC BY-SA 4.0 на документы, каталоги и XDF
+LICENSE, LICENSE-Apache-2.0  PolyForm Noncommercial 1.0.0 на репозиторий; Apache-2.0 на два файла (ниже)
 NOTICE, CITATION.cff  указание автора, которое нужно сохранять, готовая ссылка для цитирования
 SECURITY.md          как лично сообщить об опасной ошибке
 ```
@@ -265,28 +267,31 @@ SECURITY.md          как лично сообщить об опасной ош
 
 ### Лицензия
 
-Всё здесь можно использовать, распространять и дорабатывать, в том числе в коммерческих целях, **при одном условии: указывать автора**:
+На репозиторий, кроме двух файлов ниже, — **[PolyForm Noncommercial License 1.0.0](LICENSE)** (SPDX: `PolyForm-Noncommercial-1.0.0`). Это *source-available*, а не «открытая» лицензия в смысле OSI: документы, каталоги, XDF и код выложены, ими можно пользоваться, но не ради заработка.
 
-> **rudywolf, https://github.com/therudywolf/gs860-5hp19**
+Простыми словами (решает текст [`LICENSE`](LICENSE)):
 
-| Что | Лицензия | Что значит указание автора на деле |
-|---|---|---|
-| Код: `tools/`, `tests/` | [Apache License 2.0](LICENSE) | копии и производные инструменты сохраняют [`NOTICE`](NOTICE) с указанием автора и сообщают, что изменено |
-| Документы, каталоги (`catalog/`), XDF (`xdf/`) | [CC BY-SA 4.0](LICENSE-docs) | копии и переработки указывают автора, дают ссылку на лицензию, сообщают, что изменено, и выходят под CC BY-SA 4.0; в заголовке каждого XDF записаны лицензия и автор, их не удалять |
+- **Можно** читать, запускать, копировать, менять и передавать дальше в любых некоммерческих целях: хобби, своя машина, учёба, исследования, благотворительные организации, школы и вузы, государственные и общественные учреждения.
+- **Указывать автора.** Строка `Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)` идёт с каждой копией и с каждой копией ваших изменений ([`NOTICE`](NOTICE)), вместе с текстом лицензии или ссылкой на него; скажите, что вы изменили. В заголовке каждого XDF она уже есть: сохраняйте её.
+- **Нельзя** продавать, встраивать в платный продукт или сервис и использовать в бизнесе (например, платный тюн на этих файлах). Что-то сверх лицензии: пишите мне, контакты выше.
+
+**Два файла пока под Apache-2.0.** `tools/make_xdf.py` и `tests/test_tools.py` содержат код Jason King (KingAI), который пришёл под Apache-2.0 с его pull request. Пока он не переписан, эти два файла остаются под [Apache License 2.0](LICENSE-Apache-2.0) ([`NOTICE`](NOTICE) называет, что именно его). XDF — результат работы инструмента, а не его часть, и лежат под PolyForm Noncommercial, как каталоги и документы.
 
 Имя и логотип WOLF4X для повторного использования не лицензируются; прошивок Bosch, ZF, Siemens и BMW в репозитории нет ([`NOTICE`](NOTICE)). Готовая ссылка для цитирования — кнопка «Cite this repository» на GitHub ([`CITATION.cff`](CITATION.cff)).
+
+**Прежние версии.** До 3 декабря 2026 года репозиторий распространялся под Apache-2.0 (код) и CC BY-SA 4.0 (документы, каталоги, XDF). Изменение ничего не отбирает: копии, полученные раньше, остаются под этими лицензиями у кого бы они ни были. Тексты в прежнем виде лежат в истории; последний коммит под ними — [`384dd4f`](https://github.com/therudywolf/gs860-5hp19/tree/384dd4f1e063730a0d2719faea8b248a7a1dc2ee).
 
 ### Благодарности
 
 [Wiki MS4X](https://www.ms4x.net): источник по моторной части и заводским эталонным файлам. [TunerPro RT](https://www.tunerpro.net): редактор калибровок и формат XDF. Все, кто задавал неудобные вопросы и делился дампами: они заставили дочитать до конца модуль блокировки, кулису и программу прогрева.
 
-Jason King (KingAI, [@KingAiCodeForge](https://github.com/KingAiCodeForge)): его вопросы об осях 19D0 и о том, кто пишет ячейки RAM, привели к неверно описанному объекту, ошибочным пометкам «читателей нет» и коэффициенту трансформации ГДТ (каталог 19D0 v3.3, документ 10 §9); хэши его собственных образов Alpina B3 19C0 и SP-Daten 19C0 KA20 независимо подтвердили эталонные файлы; проверка размещения полей из его сторожа каталога стала тестом `test_english_field_placement`; его pull request добавил `labels_en`, английские подписи осей таблиц.
+Jason King (KingAI, [@KingAiCodeForge](https://github.com/KingAiCodeForge)): его вопросы об осях 19D0 и о том, кто пишет ячейки RAM, привели к неверно описанному объекту, ошибочным пометкам «читателей нет» и коэффициенту трансформации ГДТ (каталог 19D0 v3.3, документ 10 §9); хэши его собственных образов Alpina B3 19C0 и SP-Daten 19C0 KA20 независимо подтвердили эталонные файлы; проверка размещения полей из его сторожа каталога стала тестом `test_english_field_placement`; его pull request добавил необязательное `labels_en` для осей таблиц (код в `tools/make_xdf.py` и `tests/test_tools.py`, эти файлы остаются под Apache-2.0: см. Лицензия).
 
 Часть дизассемблирования, перекрёстных проверок и текста сделана с помощью ИИ-инструментов. Каждое число в этих документах проверено по бинарникам.
 
 ### Поддержать
 
-Это хобби-исследование без бюджета: дампы читаются руками, код разбирается инструкция за инструкцией, каждая находка проверяется по коду и, где можно, на живой машине, включая ошибки, которые тоже документируются. Всё здесь остаётся бесплатным и открытым. Если это сэкономило вам время, деньги или коробку, поддержите на **[Boosty: boosty.to/therudywolf](https://boosty.to/therudywolf)**.
+Это хобби-исследование без бюджета: дампы читаются руками, код разбирается инструкция за инструкцией, каждая находка проверяется по коду и, где можно, на живой машине, включая ошибки, которые тоже документируются. Всё здесь остаётся бесплатным для чтения и некоммерческого использования. Если это сэкономило вам время, деньги или коробку, поддержите на **[Boosty: boosty.to/therudywolf](https://boosty.to/therudywolf)**.
 
 ### Работа на заказ
 

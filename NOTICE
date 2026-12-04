@@ -1,26 +1,50 @@
 gs860-5hp19
-Copyright 2026 rudywolf (WOLF4X)
+Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)
 https://github.com/therudywolf/gs860-5hp19
 
 Reverse engineering of the Bosch GS8.60.0 and GS8.60.4 transmission control units
 (ZF 5HP19): documents, catalogs, TunerPro XDF definitions and tools.
 
-Licences
-  Code (tools/, tests/, .github/workflows/): Apache License 2.0, see LICENSE.
-  Documentation (docs/, README.md, CHANGELOG.md, CONTRIBUTING.md), catalogs (catalog/),
-  XDF definitions (xdf/): CC BY-SA 4.0, see LICENSE-docs.
+Licence
+  Everything in this repository is under the PolyForm Noncommercial License 1.0.0, see LICENSE:
+  use, copy, change and share for noncommercial purposes; no commercial use. Whoever gets a copy
+  of any part of it gets the licence text or its URL
+  (https://polyformproject.org/licenses/noncommercial/1.0.0)
+  and the line above that begins with "Required Notice:". Say what you changed.
+  Exception: the two files named in the next section.
 
-Attribution
-  Anyone who copies, publishes or builds on this work (a tool, an XDF file, a catalog,
-  a document or a part of them) credits the author as
+Two files stay under the Apache License 2.0 (LICENSE-Apache-2.0) until code of Jason King is rewritten
+  tools/make_xdf.py
+  tests/test_tools.py
+  They hold code by Jason King (KingAI PTY LTD, @KingAiCodeForge) from his pull request "Add optional English X/Y axis labels to
+  XDF generation" (#23 of the earlier history of this repository, commit f036673, 28-29 October 2026),
+  which was accepted under the licences the repository had then (Apache-2.0 for code). Still in the
+  two files today (git blame over the earlier history, 19 lines and 107 lines): in make_xdf.py the
+  paragraph about labels_en in the module docstring, the choice of labels_en in _axis_xml() and the
+  validation of labels_en in check(); in test_tools.py most of the class TestEnglishAxisLabels and the
+  labels_en lines of test_english_field_placement. Exact lines as of commit e44e49e (they move when the files
+  are edited): tools/make_xdf.py 34-36, 111-112, 279-292; tests/test_tools.py 260, 270-272, 284-324, 327,
+  338-398. Copyright of those lines: Jason King, and they are not
+  relicensed here; the rest of the two files is by Rudy Wolf and stays under the same Apache terms, so each
+  of the two files is under the Apache License 2.0 as a whole. When the code of Jason King is rewritten,
+  the files move to the PolyForm Noncommercial License 1.0.0 and this section goes.
+  The other files are not affected: his pull request touched four files, these two and CHANGELOG.md and
+  CONTRIBUTING.md, and the text of the last two has been rewritten since, so nothing of his is left in them.
+  The labels_en data in the catalogs (and in the English XDF made from them) is by Rudy Wolf (pull request
+  #24 of the earlier history).
+  Attribution notice of the earlier NOTICE, which applies to these two files: copies credit the author as
+  rudywolf, https://github.com/therudywolf/gs860-5hp19, keep this NOTICE and the licence and credit lines, and
+  say what was changed.
 
-      rudywolf, https://github.com/therudywolf/gs860-5hp19
+Earlier terms
+  Until 3 December 2026 the repository was distributed under the Apache License 2.0 (code) and CC BY-SA 4.0
+  (documents, catalogs, XDF). Copies obtained before the change stay under those terms.
+  The last commit under them: 384dd4f1e063730a0d2719faea8b248a7a1dc2ee
 
-  keeps this NOTICE file with the code, keeps the licence and credit lines in the
-  documents and XDF files, and says what was changed.
-
-Not covered
+Not covered by this licence
   The WOLF4X name and logo (assets/) are not licensed for reuse.
-  Firmware of Bosch, ZF, Siemens and BMW is not part of this repository and is not
-  covered by these licences. Bosch, ZF, Siemens, BMW and Alpina are trademarks of
-  their owners; this project is not affiliated with them.
+  Firmware of Bosch, ZF, Siemens and BMW is not part of this repository and is not covered by this
+  licence. Bosch, ZF, Siemens, BMW and Alpina are trademarks of their owners; this project is not
+  affiliated with them.
+  The MS4X wiki (ms4x.net) is the reference for the engine side and the source of the factory reference files,
+  TunerPro RT is the calibration editor and the XDF format: neither is part of this repository.

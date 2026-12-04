@@ -58,7 +58,7 @@ Same as the docs: addresses in hex with `0x`, RAM as `0xFFFFxxxx`, units for eve
 
 ### Licence of contributions
 
-A pull request is accepted under the licences of this repository: code (`tools/`, `tests/`) under Apache-2.0, documents, catalogs and XDF under CC BY-SA 4.0 ([`NOTICE`](NOTICE)). Material taken from elsewhere comes with its source and a compatible licence; parts of other authors' XDF files are not copied in.
+A pull request is accepted under the licence of this repository, PolyForm Noncommercial License 1.0.0 ([`LICENSE`](LICENSE)); a change to `tools/make_xdf.py` or `tests/test_tools.py` comes under Apache-2.0 while those two files stay under it ([`NOTICE`](NOTICE)). By sending a pull request you confirm that the work is yours or that you may share it, and you also give the maintainer a perpetual, worldwide, free and irrevocable right to use, change, sublicense and relicense your contribution as part of this project, so that the terms can change again without asking every contributor. Material taken from elsewhere comes with its source and a licence that allows this; parts of other authors' XDF files and files of GPL-licensed projects are not copied in.
 
 ### Collaborators with write access
 
@@ -125,7 +125,7 @@ python3 tools/make_xdf.py build catalog/gs8604_20c0.json xdf/GS8604_20C0_Full512
 
 ### Лицензия вклада
 
-Pull request принимается под лицензиями репозитория: код (`tools/`, `tests/`) под Apache-2.0, документы, каталоги и XDF под CC BY-SA 4.0 ([`NOTICE`](NOTICE)). Взятое из других источников приходит с указанием источника и совместимой лицензией; части чужих XDF не переносятся.
+Pull request принимается под лицензией репозитория, PolyForm Noncommercial License 1.0.0 ([`LICENSE`](LICENSE)); изменение в `tools/make_xdf.py` или `tests/test_tools.py` приходит под Apache-2.0, пока эти два файла остаются под ней ([`NOTICE`](NOTICE)). Отправляя pull request, вы подтверждаете, что работа ваша или вы вправе её передавать, и кроме того даёте владельцу репозитория бессрочное, всемирное, бесплатное и безотзывное право использовать, менять, сублицензировать и перелицензировать ваш вклад в составе этого проекта, чтобы условия можно было менять снова без согласования с каждым автором. Взятое из других источников приходит с указанием источника и лицензией, которая это позволяет; части чужих XDF и файлы проектов под GPL не копируются.
 
 ### Участникам с правом записи
 
