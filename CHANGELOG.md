@@ -2,6 +2,16 @@
 
 Newest first. Each entry: date and title, then **EN** and **RU** with the same facts.
 
+## 2026-12-05: XDF files load in TunerPro
+
+**EN**
+
+- Fixed: TunerPro refused all four XDF files with "Expecting '<![CDATA['". The files started with a `<!DOCTYPE xdf>` line, which TunerPro's own parser does not accept. The line is removed from `tools/make_xdf.py` and from the files in `xdf/`; nothing else changed. Reported by a user.
+
+**RU**
+
+- Исправлено: TunerPro не открывал все четыре XDF с ошибкой «Expecting '<![CDATA['». Файлы начинались строкой `<!DOCTYPE xdf>`, которую собственный парсер TunerPro не принимает. Строка убрана из `tools/make_xdf.py` и из файлов в `xdf/`, больше ничего не менялось. Об ошибке сообщил пользователь.
+
 ## 2026-11-04: clean start
 
 **EN**
