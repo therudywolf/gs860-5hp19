@@ -147,7 +147,7 @@ In plain words (the text of [`LICENSE`](LICENSE) is what counts):
 
 The WOLF4X name and logo are not licensed for reuse; firmware of Bosch, ZF, Siemens and BMW is not part of this repository ([`NOTICE`](NOTICE)). GitHub offers a ready citation under "Cite this repository" ([`CITATION.cff`](CITATION.cff)).
 
-**Earlier versions.** Until 3 December 2026 this repository was distributed under Apache-2.0 (code) and CC BY-SA 4.0 (documents, catalogs, XDF). The change takes nothing back: copies obtained before it stay under those licences for whoever holds them. The texts as they were are in the history; the last commit under them is [`384dd4f`](https://github.com/therudywolf/gs860-5hp19/tree/384dd4f1e063730a0d2719faea8b248a7a1dc2ee).
+**Earlier versions.** Until 3 December 2026 this repository was distributed under Apache-2.0 (code) and CC BY-SA 4.0 (documents, catalogs, XDF). The change takes nothing back: copies obtained before it stay under those licences for whoever holds them. The texts as they were are in the history; the last commit under them is [`29012d8`](https://github.com/therudywolf/gs860-5hp19/tree/29012d8a595401abe75318598101f9e33163c6a8).
 
 ### Credits
 
@@ -279,7 +279,7 @@ SECURITY.md          как лично сообщить об опасной ош
 
 Имя и логотип WOLF4X для повторного использования не лицензируются; прошивок Bosch, ZF, Siemens и BMW в репозитории нет ([`NOTICE`](NOTICE)). Готовая ссылка для цитирования — кнопка «Cite this repository» на GitHub ([`CITATION.cff`](CITATION.cff)).
 
-**Прежние версии.** До 3 декабря 2026 года репозиторий распространялся под Apache-2.0 (код) и CC BY-SA 4.0 (документы, каталоги, XDF). Изменение ничего не отбирает: копии, полученные раньше, остаются под этими лицензиями у кого бы они ни были. Тексты в прежнем виде лежат в истории; последний коммит под ними — [`384dd4f`](https://github.com/therudywolf/gs860-5hp19/tree/384dd4f1e063730a0d2719faea8b248a7a1dc2ee).
+**Прежние версии.** До 3 декабря 2026 года репозиторий распространялся под Apache-2.0 (код) и CC BY-SA 4.0 (документы, каталоги, XDF). Изменение ничего не отбирает: копии, полученные раньше, остаются под этими лицензиями у кого бы они ни были. Тексты в прежнем виде лежат в истории; последний коммит под ними — [`29012d8`](https://github.com/therudywolf/gs860-5hp19/tree/29012d8a595401abe75318598101f9e33163c6a8).
 
 ### Благодарности
 

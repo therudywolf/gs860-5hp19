@@ -189,7 +189,8 @@ def render(cat, partial=False, en=False):
         if en:
             title, desc = cat.get("title_en") or title, cat.get("description_en") or desc
     desc = f"{desc}\n\n{LICENCE_NOTE}" if desc else LICENCE_NOTE
-    head = ['<!DOCTYPE xdf>\n<XDFFORMAT version="1.60">\n  <XDFHEADER>\n    <flags>0x1</flags>\n',
+    # No <!DOCTYPE>: TunerPro's own parser takes nothing but CDATA after "<!" and stops with "Expecting '<![CDATA['".
+    head = ['<XDFFORMAT version="1.60">\n  <XDFHEADER>\n    <flags>0x1</flags>\n',
             f'    <deftitle>{_e(title)}</deftitle>\n', f'    <description>{_e(desc)}</description>\n',
             f'    <author>{_e(_author(cat))}</author>\n    <baseoffset>0</baseoffset>\n',
             f'    <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x{size:X}" regionflags="0x0" '
