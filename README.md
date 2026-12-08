@@ -45,6 +45,7 @@ This repository is the missing description: what each table does **in code**, wh
 
 ### What's new
 
+- **09.12.2026.** Catalogs: in 19D0, 810 more entries are proven by code (897 of 921, was 87), each with what it does, units, factory values and the proof chain; 142 tables of the shift records are now laid out as the code reads them. In 20C0 the last 36 shape-only entries are described (33 proven, 3 by structure), in Russian and English. The XDF files are rebuilt.
 - **04.11.2026.** Clean start: the repository was recreated as one commit. It holds the reverse engineering of the GS8.60.0 / GS8.60.4 firmware, the TunerPro definitions (XDF) generated from the catalogs, the checking tools and the documents in English and Russian.
 
 All changes, with dates: [CHANGELOG](CHANGELOG.md).
@@ -53,8 +54,8 @@ All changes, with dates: [CHANGELOG](CHANGELOG.md).
 
 | | |
 |---|---|
-| **GS8.60.0, program 19x0** (256 KB) | Addresses fully, roles partially. Verified on two factory dumps, BMW `19C0 KA20` (E39 2.5) and Alpina B3 3.3 `19D0 620P`, with byte-identical code: **one XDF fits both**. `catalog/gs8600_19d0.json`: 921 entries, 849 tables + 72 constants, every object the scanner finds (nine of them turned out to be arrays or threshold lists and are described from code); 87 roles proven by code, 636 carried over from XDF v2.1, 196 shape only, 2 hypotheses. |
-| **GS8.60.4, program 20C0** (512 KB) | `catalog/gs8604_20c0.json`: 1779 entries, 1069 tables + 710 constants, **1743 roles proven by the 20C0 code**, 36 shape only, none by structure. Image map and checksums, the 16 shift matrices with their roles, TCC lock-up (upper level, 1st gear, lower-level gate), AGS and gate, warm-up and kick-down, protections, the record fields of the shift automaton traced to the pressure channels and the CAN frame. Russian and English XDF. |
+| **GS8.60.0, program 19x0** (256 KB) | Addresses fully, roles almost fully. Verified on two factory dumps, BMW `19C0 KA20` (E39 2.5) and Alpina B3 3.3 `19D0 620P`, with byte-identical code: **one XDF fits both**. `catalog/gs8600_19d0.json`: 921 entries, 849 tables + 72 constants, every object the scanner finds (nine of them turned out to be arrays or threshold lists and are described from code); 897 roles proven by code, 1 by structure (who reads it and with what inputs is proven, the role is not), 4 carried over from XDF v2.1, 18 shape only, 1 hypothesis. 142 tables of the shift records are laid out the way the code reads them: the count word in front is not data, values and axes are 16-bit where the code reads words, arrays have no axis. |
+| **GS8.60.4, program 20C0** (512 KB) | `catalog/gs8604_20c0.json`: 1779 entries, 1069 tables + 710 constants, **1776 roles proven by the 20C0 code**, 3 by structure (who reads them and with what inputs is proven, the role is not), no shape-only entries left. Image map and checksums, the 16 shift matrices with their roles, TCC lock-up (upper level, 1st gear, lower-level gate), AGS and gate, warm-up and kick-down, protections, the record fields of the shift automaton traced to the pressure channels and the CAN frame. Russian and English XDF. |
 | **Not covered** | Other GS8.60.4 software builds (BMW `15C0` is mapped for comparison only; BMW `22C0` has its own matrix and constant addresses, document 12 §11), the engine ECU: the factory maps are on the [MS4X wiki](https://www.ms4x.net), a C167 disassembler, assembler and image checker in [MS4X](https://github.com/therudywolf/MS4X). |
 
 ### What is not here
@@ -170,6 +171,7 @@ Want a custom tune for **MS42 / MS43**, a custom tune of the **5HP19** gearbox (
 
 ### Что нового
 
+- **09.12.2026.** Каталоги: в 19D0 кодом доказаны ещё 810 записей (897 из 921, было 87), у каждой роль, единицы, заводские значения и цепочка доказательства; 142 таблицы записей автомата переключения разложены так, как их читает код. В 20C0 описаны последние 36 записей, у которых была только форма (33 доказаны, 3 по структуре), на русском и английском. XDF пересобраны.
 - **04.11.2026.** Чистый старт: репозиторий пересоздан одним коммитом. В нём реверс прошивки GS8.60.0 / GS8.60.4, определения TunerPro (XDF), собранные из каталогов, проверялки и документы на английском и русском.
 
 Все изменения с датами: [CHANGELOG](CHANGELOG.md).
@@ -178,8 +180,8 @@ Want a custom tune for **MS42 / MS43**, a custom tune of the **5HP19** gearbox (
 
 | | |
 |---|---|
-| **GS8.60.0, программа 19x0** (256 КБ) | Адреса полностью, роли частично. Проверено на двух заводских дампах, BMW `19C0 KA20` (E39 2.5) и Alpina B3 3.3 `19D0 620P`, код байт в байт одинаковый: **один XDF подходит обоим**. `catalog/gs8600_19d0.json`: 921 запись, 849 таблиц + 72 константы, все объекты, которые находит сканер (девять оказались массивами или списками порогов и описаны по коду); 87 ролей доказаны кодом, 636 перенесены из XDF v2.1, 196 только форма, 2 гипотезы. |
-| **GS8.60.4, программа 20C0** (512 КБ) | `catalog/gs8604_20c0.json`: 1779 записей, 1069 таблиц + 710 констант, **1743 роли доказаны кодом 20C0**, 36 только форма, по структуре нет. Карта образа и суммы, 16 матриц с ролями, блокировка ГДТ (верхний уровень, 1-я передача, ворота нижнего уровня), AGS и кулиса, прогрев и кикдаун, защиты, поля записей автомата переключения с путём до каналов давления и кадра CAN. XDF на русском и английском. |
+| **GS8.60.0, программа 19x0** (256 КБ) | Адреса полностью, роли почти полностью. Проверено на двух заводских дампах, BMW `19C0 KA20` (E39 2.5) и Alpina B3 3.3 `19D0 620P`, код байт в байт одинаковый: **один XDF подходит обоим**. `catalog/gs8600_19d0.json`: 921 запись, 849 таблиц + 72 константы, все объекты, которые находит сканер (девять оказались массивами или списками порогов и описаны по коду); 897 ролей доказаны кодом, 1 по структуре (доказано, кто читает и с какими входами, роль нет), 4 перенесены из XDF v2.1, 18 только форма, 1 гипотеза. 142 таблицы записей автомата переключения разложены так, как их читает код: слово числа точек впереди не данные, значения и оси 16-битные там, где код читает слова, у массивов нет оси. |
+| **GS8.60.4, программа 20C0** (512 КБ) | `catalog/gs8604_20c0.json`: 1779 записей, 1069 таблиц + 710 констант, **1776 ролей доказаны кодом 20C0**, 3 по структуре (доказано, кто читает и с какими входами, роль нет), записей только с формой не осталось. Карта образа и суммы, 16 матриц с ролями, блокировка ГДТ (верхний уровень, 1-я передача, ворота нижнего уровня), AGS и кулиса, прогрев и кикдаун, защиты, поля записей автомата переключения с путём до каналов давления и кадра CAN. XDF на русском и английском. |
 | **Не покрыто** | Другие сборки ПО GS8.60.4 (BMW `22C0` с другими адресами матриц и констант, документ 12 §11; BMW `15C0` сопоставлен только для сравнения), блок двигателя: заводские карты — на [вики MS4X](https://www.ms4x.net), дизассемблер, ассемблер и проверялка образа для C167 — в [MS4X](https://github.com/therudywolf/MS4X). |
 
 ### Чего здесь нет
