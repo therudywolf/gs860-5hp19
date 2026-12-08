@@ -12,6 +12,20 @@ Newest first. Each entry: date and title, then **EN** and **RU** with the same f
 
 - Исправлено: TunerPro не открывал все четыре XDF с ошибкой «Expecting '<![CDATA['». Файлы начинались строкой `<!DOCTYPE xdf>`, которую собственный парсер TunerPro не принимает. Строка убрана из `tools/make_xdf.py` и из файлов в `xdf/`, больше ничего не менялось. Об ошибке сообщил пользователь.
 
+## 2026-12-03: licence changed to PolyForm Noncommercial 1.0.0
+
+**EN**
+
+- The repository moves from Apache-2.0 (code) and CC BY-SA 4.0 (documents, catalogs, XDF) to the PolyForm Noncommercial License 1.0.0: read, use, change and share for non-commercial purposes with the credit, no commercial use. `LICENSE` is the official text with the Required Notice line, `LICENSE-docs` is gone, `NOTICE` lists what the licence does not cover, every XDF carries the new note (rebuilt from the catalogs: only the header line changed), `CITATION.cff` and `CONTRIBUTING.md` follow.
+- Two files stay under Apache-2.0 (`LICENSE-Apache-2.0`): `tools/make_xdf.py` and `tests/test_tools.py` still hold code of Jason King (KingAI) from his pull request on `labels_en`, accepted under Apache-2.0; they move to PolyForm Noncommercial when that code is rewritten (`NOTICE`).
+- Copies obtained before this change stay under the old licences (README, "Licence").
+
+**RU**
+
+- Репозиторий переходит с Apache-2.0 (код) и CC BY-SA 4.0 (документы, каталоги, XDF) на PolyForm Noncommercial License 1.0.0: читать, использовать, менять и передавать можно в некоммерческих целях с указанием автора, коммерческое использование нельзя. `LICENSE` теперь официальный текст со строкой Required Notice, `LICENSE-docs` удалён, `NOTICE` перечисляет, чего лицензия не охватывает, в каждом XDF новая пометка (пересобраны из каталогов: изменилась только строка заголовка), `CITATION.cff` и `CONTRIBUTING.md` обновлены.
+- Два файла остаются под Apache-2.0 (`LICENSE-Apache-2.0`): `tools/make_xdf.py` и `tests/test_tools.py` ещё содержат код Jason King (KingAI) из его pull request про `labels_en`, принятого под Apache-2.0; они перейдут на PolyForm Noncommercial, когда этот код будет переписан (`NOTICE`).
+- Копии, полученные до этого изменения, остаются под прежними лицензиями (README, «Лицензия»).
+
 ## 2026-11-04: clean start
 
 **EN**

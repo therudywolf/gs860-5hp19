@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: Apache-2.0
 """
-Self-tests of the tools. Part of the gs860-5hp19 repository. License: Apache-2.0 (LICENSE, NOTICE), credit: rudywolf, https://github.com/therudywolf/gs860-5hp19.
+Self-tests of the tools. Part of the gs860-5hp19 repository. License: Apache-2.0 (LICENSE-Apache-2.0, NOTICE), credit: rudywolf, https://github.com/therudywolf/gs860-5hp19; contains code of Jason King, see NOTICE.
 
   python3 tests/test_tools.py
   python3 -m unittest discover -s tests -v
@@ -30,6 +30,11 @@ import make_xdf                                     # noqa: E402
 
 STOCK = os.environ.get("GS860_STOCK")
 STOCK20 = os.environ.get("GS8604_STOCK")
+REQUIRED_NOTICE = "Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf)"
+# SHA-256 of the official text of the PolyForm Noncommercial License 1.0.0 (polyformproject.org), LF line ends, one final newline
+POLYFORM_NC_SHA256 = "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5"
+# two files stay under Apache-2.0 until code of Jason King in them is rewritten (NOTICE)
+APACHE_FILES = ("tools/make_xdf.py", "tests/test_tools.py")
 VIN_LIKE = re.compile(r"W(BA|BS|AP)[A-Z0-9]{14}")    # nothing that looks like a VIN may be in the repository
 
 
@@ -83,18 +88,32 @@ class TestRepository(unittest.TestCase):
                     self.assertIn("Example", r.stdout)
 
     def test_licence_and_credit(self):
-        # code: Apache-2.0 with the credit in NOTICE; documents, catalogs and XDF: CC BY-SA 4.0 (NOTICE)
+        # PolyForm Noncommercial 1.0.0 for the repository (official text by hash, Required Notice in LICENSE and NOTICE),
+        # Apache-2.0 only for the files of APACHE_FILES, which NOTICE names
         def read(*p):
             with open(os.path.join(ROOT, *p), encoding="utf-8") as f:
                 return f.read()
-        self.assertTrue(read("LICENSE").lstrip().startswith("Apache License"))
-        self.assertIn("Attribution-ShareAlike 4.0 International Public License", read("LICENSE-docs"))
-        self.assertIn(make_xdf.CREDIT, read("NOTICE"))
+        head, sep, body = read("LICENSE").partition("# PolyForm Noncommercial License 1.0.0")
+        self.assertTrue(sep, "LICENSE is not the PolyForm Noncommercial License 1.0.0")
+        self.assertEqual(head.strip(), REQUIRED_NOTICE)
+        official = (sep + body).replace("\r\n", "\n").strip() + "\n"
+        self.assertEqual(hashlib.sha256(official.encode("utf-8")).hexdigest(), POLYFORM_NC_SHA256)
+        self.assertTrue(read("LICENSE-Apache-2.0").lstrip().startswith("Apache License"))
+        self.assertFalse(os.path.exists(os.path.join(ROOT, "LICENSE-docs")))
+        notice = read("NOTICE")
+        self.assertIn(REQUIRED_NOTICE, notice)
+        self.assertIn(make_xdf.CREDIT, notice)
         for d in ("tools", "tests"):
             for n in sorted(os.listdir(os.path.join(ROOT, d))):
                 if n.endswith(".py"):
                     with self.subTest(file=f"{d}/{n}"):
-                        self.assertIn("SPDX-License-Identifier: Apache-2.0", read(d, n))
+                        text = read(d, n)
+                        if f"{d}/{n}" in APACHE_FILES:
+                            self.assertIn("SPDX-License-Identifier: Apache-2.0", text)
+                            self.assertIn(f"{d}/{n}", notice)
+                        else:
+                            self.assertIn("SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0", text)
+                            self.assertIn(REQUIRED_NOTICE, text)
         # every XDF carries the licence and the credit in its header, and import gives the catalog fields back
         for n in sorted(os.listdir(XDF)):
             with self.subTest(xdf=n):
