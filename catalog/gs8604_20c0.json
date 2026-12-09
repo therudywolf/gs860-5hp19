@@ -3236,13 +3236,13 @@
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 711DA (2D8 6×6), слот 13 каталога, пара 19D0 0x917E",
-   "description": "Слот 13 каталога 0x71BC2 (0x71BF6), читает 0x2542A. В 19D0 таблица 0x917E рядом с парами AGS, роль не разобрана.",
+   "title": "Шаг убывания счётчика особого режима [9089] по моменту и скорости (0x711DA)",
+   "description": "Шаг убывания счётчика особого режима [9089] по моменту на выходе и скорости выходного вала. Особый режим [9089] включает 0x25318-0x25356, если [908F] и бит 6 [9061] нулевые, сумма [8CF8] флага расхождения скоростей колёс [919E] по окну в [0x7096D] = 12 отсчётов (предел 300, 0x20DBC-0x20E2A) больше [0x7104A] = 10 и ускорение средней скорости колёс 1-2 [8C7E] меньше [0x700EA] = 24 (0x10A22). При включении [8FC4] = 1000 ([0x70E22], 0x25396-0x253BA). Пока режим идёт, 0x253DC вычитает из [8FC4] байт этой таблицы * 4 (2D, X = [9134] = момент турбины [9262] * передаточное число / 1000 / 8, Y = [9138] выходной вал / 32, 0x2542A-0x25460) и делает это только если нет флагов [9096], [908C], [908B], [919E] и истёк таймер [91D4]. Колонка X = 0 вся нули (счёт не идёт), при X = 81 и скорости от 13 значение 255 (1020 за вызов, режим кончается сразу). [8FC4] обнуляется сразу, если ускорение выходного вала [8C78] ниже [0x700EC] = -55 (0x253E2-0x253F8). При [8FC4] = 0 ставится [9130] = 1 и 0x253CA гасит [9089] (0x25466-0x25476). Пока [9089] стоит: арбитр 0x1ED10 запрашивает код 6, по таблице пар 0x9A46 это программа P7 с приоритетом 7 (матрица k13, запись каталога 8205), очки AGS не ниже [0x708A3] (0x18DA6) и накопление очков 0x23AC8 пропускается (0x23AFC). Итого таблица задаёт, как быстро после обнаружения расхождения скоростей колёс кончается принудительная программа P7: чем больше момент на выходе и скорость, тем быстрее. Не доказано: Роль программы P7 словами не названа, доказана только её матрица точек переключения. Источник X: [8D14] копия момента турбины [9262] (0x406DA), передаточное число из функции 0x41648, физический смысл произведения не проверен. Единицы таймера [91D4] и тика не выражены в мс. AGS (0x19084) в стоке выключена, влияние пола очков 0x18DA6 в стоке не проверено.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x2542A",
+   "confidence": "proven",
+   "proof": "код: 0x25332, 0x25356, 0x25396. Условие включения 0x25332-0x25356, загрузка счётчика 0x25396-0x253BA, 2D-поиск и вычитание 0x2542A-0x25460, гашение 0x25466-0x25476 и 0x253CA, потребители 0x1ED10-0x1ED18 (код 6), 0x18DA6, 0x23AFC, сумма флагов 0x20DBC-0x20E2A, [8C7E] 0x109BA-0x10A22, таблица пар 0x9A46 (код 6 в программу 7 приоритет 7), матрица k13 запись каталога 8205",
    "x": {
     "addr": 463326,
     "bits": 8,
@@ -3284,8 +3284,8 @@
     "units_en": "raw"
    },
    "uid": 8243,
-   "title_en": "Unknown 711DA (2D8 6×6), slot 13 of the catalog, 19D0 pair 0x917E",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: 0x2542A."
+   "title_en": "Decay step of special mode counter [9089] by torque and speed (0x711DA)",
+   "description_en": "Decay step of the special mode counter [9089] by output torque and output shaft speed. The special mode [9089] is turned on by 0x25318-0x25356 if [908F] and bit 6 of [9061] are zero, the sum [8CF8] of the wheel speed divergence flag [919E] over a window of [0x7096D] = 12 samples (limit 300, 0x20DBC-0x20E2A) is greater than [0x7104A] = 10 and the acceleration of the mean speed of wheels 1-2 [8C7E] is below [0x700EA] = 24 (0x10A22). On turn-on [8FC4] = 1000 ([0x70E22], 0x25396-0x253BA). While the mode runs, 0x253DC subtracts from [8FC4] the byte of this table * 4 (2D, X = [9134] = turbine torque [9262] * gear ratio / 1000 / 8, Y = [9138] output shaft / 32, 0x2542A-0x25460) and does it only if the flags [9096], [908C], [908B], [919E] are absent and the timer [91D4] has expired. The column X = 0 is all zeros (no counting), at X = 81 and speed from 13 the value is 255 (1020 per call, the mode ends at once). [8FC4] is zeroed at once if the output shaft acceleration [8C78] is below [0x700EC] = -55 (0x253E2-0x253F8). At [8FC4] = 0, [9130] = 1 is set and 0x253CA switches [9089] off (0x25466-0x25476). While [9089] is set: the arbiter 0x1ED10 requests code 6, which by the pair table 0x9A46 is program P7 with priority 7 (matrix k13, catalog record 8205), the AGS points are not below [0x708A3] (0x18DA6) and the points accumulation 0x23AC8 is skipped (0x23AFC). In total the table sets how quickly the forced program P7 ends after wheel speed divergence is detected: the greater the output torque and speed, the faster. Not proven: The role of program P7 is not named in words, only its shift-point matrix is proven. Origin of X: [8D14] is a copy of the turbine torque [9262] (0x406DA), the gear ratio is from the function 0x41648, the physical meaning of the product was not checked. The units of the timer [91D4] and of the tick are not expressed in ms. AGS (0x19084) is off in stock, the influence of the points floor 0x18DA6 in stock was not checked."
   },
   {
    "kind": "table",
@@ -4237,12 +4237,12 @@
   {
    "kind": "table",
    "title": "AGS: значение по уровню быстрой педали → [0xFFFF91EC] (0x708EA)",
-   "description": "0x1A3F2-0x1A400: [0xFFFF91EC] = байт[[0xFFFF9176] - 1]. Потребитель [0xFFFF91EC] не прослежен, роль не установлена.",
+   "description": "AGS: прибавка к накопителю очков за ступень резкости педали (16 / 32 / 48 / 64). Байт 0x708EA[[0xFFFF9176] - 1] (ступень резкости педали 1-4 по 0x708D8) пишется в [0xFFFF91EC] (0x1A3F2-0x1A400). 0x23BEE-0x23C1C складывает его с [91DE], [91EE], [91DD] и накопителем [0xFFFF91E7] (сложение с потолком 255, 0x14CB2), прирост ограничен окном [91CD]/[91E8] (0x23C22-0x23C76). Накопитель [91E7] идёт в таблицу слота 32 (0x7192A) -> [0xFFFF9131] -> очки AGS [0xFFFF91D6] (0x18D70-0x18D8E), очки дают уровень AGS и программу. Не доказано: Условия, при которых 0x23AC8 вообще считает (0x23AC8-0x23B3A: [9181], [91AB], [9088], [9089], [9195]), и работа окна [91CD]/[91E8] разобраны не до конца. AGS-функция 0x19084 в стоке выключена (бит 5 [0x70D39]), включена ли цепочка 0x18D20 в стоке, не проверялось.",
    "categories": [
     1
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x1A3FA",
+   "confidence": "proven",
+   "proof": "код: 0x1A3FA, 0x1A400, 0x23C00, 0x23BEE, 0x23C94, 0x18D78, 0x18D86, 0x18D8E",
    "x": {
     "addr": null,
     "bits": 8,
@@ -4295,7 +4295,7 @@
    },
    "uid": 8263,
    "title_en": "AGS: value by fast-pedal level -> [0xFFFF91EC] (0x708EA)",
-   "description_en": "0x1A3F2-0x1A400; consumer of [0xFFFF91EC] not traced, role not established."
+   "description_en": "AGS: increment to the points accumulator per pedal sharpness step (16 / 32 / 48 / 64). The byte 0x708EA[[0xFFFF9176] - 1] (pedal sharpness step 1-4 from 0x708D8) is written to [0xFFFF91EC] (0x1A3F2-0x1A400). 0x23BEE-0x23C1C adds it to [91DE], [91EE], [91DD] and the accumulator [0xFFFF91E7] (addition capped at 255, 0x14CB2); the increase is limited by the window [91CD]/[91E8] (0x23C22-0x23C76). The accumulator [91E7] goes into the slot 32 table (0x7192A) -> [0xFFFF9131] -> AGS points [0xFFFF91D6] (0x18D70-0x18D8E); the points give the AGS level and the program. Not proven: The conditions under which 0x23AC8 computes at all (0x23AC8-0x23B3A: [9181], [91AB], [9088], [9089], [9195]) and the operation of the window [91CD]/[91E8] are not fully worked out. The AGS function 0x19084 is off in stock (bit 5 of [0x70D39]); whether the chain 0x18D20 is on in stock has not been checked."
   },
   {
    "kind": "table",
@@ -4522,12 +4522,12 @@
   {
    "kind": "table",
    "title": "Второй массив выбора по селектору: (селектор - 1) × 3 + подрежим (0x70DBC)",
-   "description": "0x1EB44-0x1EB5E: байт[([0xFFFF905D] - 1) x 3 + [0xFFFF91A8]] -> сравнение с 8 (0x1EB62-0x1EB6E); 0x1FE9A-0x1FEB8: то же, сравнение с кодом программы. Та же адресация, что у 0x70DD2. Роль не установлена. Завод 9 9 8 / 254 254 8 / 254 254 8 / 255 254 8.",
+   "description": "Код программы кулисы по селектору [905D] и подрежиму [91A8] (массив для [8FCC] не равно 2). 4 строки по [0xFFFF905D] x 3 столбца подрежима [0xFFFF91A8] дают код программы в [0xFFFF87CC] (0x1EB44-0x1EB5E), когда [0xFFFF8FCC] не равно 2 (при 2 берётся такой же массив 0x70DD2). 255 = D (программа по уровню AGS), 254 = ветка S ([0xFFFF917F] = 1, 0x1FE9A-0x1FEBE), 8 = левая кулиса, там код берётся из 0x70966 / 0x70967 (0x1EB62-0x1EBE4), 9 = программа P9 (матрица k12). Дальше арбитраж 0x1EC1C -> код программы [0xFFFF914C], признак M [91AB] (0x1EBFC-0x1EC0E). Не доказано: Какому положению рычага соответствует каждая строка [905D] (1-4) и столбец [91A8], что такое [0xFFFF8FCC] = 2 (вариант блока, не расшифрован), роль программы P9 (в документе 02 не установлена).",
    "categories": [
     1
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x1EB58 0x1FEB2",
+   "confidence": "proven",
+   "proof": "код: 0x1EB58, 0x1EB5E, 0x1EB62, 0x1EBE4, 0x1FEB2, 0x1FEB8, 0x1FEBE, 0x1EC1C",
    "x": {
     "addr": null,
     "bits": 8,
@@ -4585,17 +4585,17 @@
    },
    "uid": 8270,
    "title_en": "Second selector array: (selector - 1) x 3 + sub-mode (0x70DBC)",
-   "description_en": "Read at 0x1EB58 and 0x1FEB2 with the same indexing as 0x70DD2; role not established."
+   "description_en": "Selector gate program code by the selector [905D] and the sub-mode [91A8] (the array for [8FCC] not equal to 2). 4 rows by [0xFFFF905D] x 3 sub-mode columns [0xFFFF91A8] give the program code in [0xFFFF87CC] (0x1EB44-0x1EB5E) when [0xFFFF8FCC] is not equal to 2 (when it is 2, the identical array 0x70DD2 is used). 255 = D (program by the AGS level), 254 = branch S ([0xFFFF917F] = 1, 0x1FE9A-0x1FEBE), 8 = left gate, there the code is taken from 0x70966 / 0x70967 (0x1EB62-0x1EBE4), 9 = program P9 (matrix k12). Then the arbitration 0x1EC1C -> program code [0xFFFF914C], M flag [91AB] (0x1EBFC-0x1EC0E). Not proven: Which lever position corresponds to each row [905D] (1-4) and column [91A8], what [0xFFFF8FCC] = 2 is (a unit variant, not decoded), the role of program P9 (not established in document 02)."
   },
   {
    "kind": "table",
    "title": "Код [0xFFFF917A] и подрежим -> [0xFFFF914B] (0x7100A)",
-   "description": "0x196AE-0x196D4: [0xFFFF914B] = байт[([0xFFFF917A] - 1) x 3 + [0xFFFF91A8]], [0xFFFF917A] = 0x0984C[5 x ([0xFFFF905E] - 1) + ...] (0x1968A-0x196A6, значения 1-21). Роль [0xFFFF914B] не установлена. Завод: код k даёт 5 + k для k = 1-15, 0 для 16-20, 21 для 21.",
+   "description": "Выбор таблицы ограничения передачи: код [917A] и подрежим [91A8] -> индекс флага [914B]. Байт 0x7100A[([0xFFFF917A] - 1) x 3 + [0xFFFF91A8]] = индекс [0xFFFF914B] (0x196AE-0x196D4), [917A] = 0x984C[5 x ([905E] - 1) + [914A]], [914A] идёт от ограничения по скорости 0x70B3C (0x19646-0x19684). Индекс выбирает указатель в массиве 21 флага [0xFFFF853E] (дескриптор 0x861E, флаги 0xFFFF90EC-0xFFFF9100) и ставит этот флаг в 1 (0x196F2-0x196FC, флаги стираются в 0x1962A). Флаги 90F1-90FF (индекс 6-20, завод 5 + k для кодов k = 1-15) это записи 6x6 второго арбитра 0x1F27A (таблицы 0x9B9C-0x9D94, строка [9160], столбец [9169]), результат [0xFFFF9167] = команда передачи (в аварии 0x14E58 пишет туда 4), индекс 21 даёт флаг 9100 первого арбитра 0x1F200 (таблица 0x9AC4). Коды 16-20 дают 0 (флаг не ставится). Не доказано: Физический смысл кодов 1-21 (какой диапазон селектора и какое ограничение скорости им соответствует) и смысл [905E] не расшифрованы, что делает каждая из 15 таблиц 0x9B9C-0x9D94, построчно не разбиралось. Условие пропуска при [905D] = 3 и бите 5 [0x70D3B] (0x196DC-0x196F0) не разобрано (в стоке бит равен 0).",
    "categories": [
     1
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x196C8",
+   "confidence": "proven",
+   "proof": "код: 0x196C8, 0x196D4, 0x196F8, 0x196FC, 0x19614, 0x1F27A, 0x1F2E8, 0x1F200, 0x861E",
    "x": {
     "addr": null,
     "bits": 8,
@@ -4664,7 +4664,7 @@
    },
    "uid": 8271,
    "title_en": "Code [0xFFFF917A] and sub-mode -> [0xFFFF914B] (0x7100A)",
-   "description_en": "0x196AE-0x196D4; role of [0xFFFF914B] not established."
+   "description_en": "Selection of the gear limit table: code [917A] and sub-mode [91A8] -> flag index [914B]. The byte 0x7100A[([0xFFFF917A] - 1) x 3 + [0xFFFF91A8]] = index [0xFFFF914B] (0x196AE-0x196D4), [917A] = 0x984C[5 x ([905E] - 1) + [914A]], [914A] comes from the speed limit 0x70B3C (0x19646-0x19684). The index selects a pointer in the array of 21 flags [0xFFFF853E] (descriptor 0x861E, flags 0xFFFF90EC-0xFFFF9100) and sets this flag to 1 (0x196F2-0x196FC, the flags are cleared in 0x1962A). The flags 90F1-90FF (index 6-20, factory 5 + k for codes k = 1-15) are entries 6x6 of the second arbiter 0x1F27A (tables 0x9B9C-0x9D94, row [9160], column [9169]), the result [0xFFFF9167] = gear command (in a fault 0x14E58 writes 4 there), index 21 gives the flag 9100 of the first arbiter 0x1F200 (table 0x9AC4). Codes 16-20 give 0 (the flag is not set). Not proven: The physical meaning of codes 1-21 (which selector range and which speed limit correspond to them) and the meaning of [905E] are not decoded, what each of the 15 tables 0x9B9C-0x9D94 does was not analysed line by line. The skip condition at [905D] = 3 and bit 5 of [0x70D3B] (0x196DC-0x196F0) is not worked out (in stock the bit is 0)."
   },
   {
    "kind": "constant",
@@ -5879,13 +5879,13 @@
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 70210 (2D8 4×4), пара 19D0 0x8226, читает код напрямую",
-   "description": "Читает 0x1173E (в 19D0 через слот каталога 0x9ADC-0x9AF0). Роль в 19D0 не разобрана.",
+   "title": "Пол педали для матриц переключения по [9060] и уровню AGS (0x70210)",
+   "description": "Пол педали для матриц переключения по [9060] и уровню AGS (0 / 179 / 153 / 128). 2D-поиск 0x19BD2 (X = [0xFFFF9060], Y = уровень AGS [0xFFFF915B]) в состоянии 4 автомата 0x11536 (0x1173E-0x11756) даёт [0xFFFF9123] = max(таблица, педаль [0xFFFF912A]) (0x11758-0x11764). 0x20740 (вызов 0x20644 из поиска по матрицам 0x2061E) поднимает педаль матриц [0xFFFF912B] не ниже [9123]. Завод: при [9060] = 0 ноль, иначе 179 / 153 / 153 / 128 для уровней 1-4 (70 / 60 / 60 / 50 % педали). Не доказано: Физический смысл [0xFFFF9060] (модуль разности 8D10 - 8C78 с масштабом 0x70FD2 по CAN-байту [9156], 0x10F20-0x10F7A) и условия входа в состояние 4 автомата 0x11536 (0x1160C-0x1173C) не разобраны, поэтому режим по названию не назван.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x1173E",
+   "confidence": "proven",
+   "proof": "код: 0x1173E, 0x11750, 0x11756, 0x11764, 0x20740, 0x20644, 0x2061E",
    "x": {
     "addr": 459284,
     "bits": 8,
@@ -5927,18 +5927,18 @@
     "units_en": "raw"
    },
    "uid": 8304,
-   "title_en": "Unknown 70210 (2D8 4×4), 19D0 pair 0x8226, read by code directly",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: 0x1173E."
+   "title_en": "Pedal floor for the shift matrices by [9060] and AGS level (0x70210)",
+   "description_en": "Pedal floor for the shift matrices by [9060] and the AGS level (0 / 179 / 153 / 128). The 2D lookup 0x19BD2 (X = [0xFFFF9060], Y = AGS level [0xFFFF915B]) in state 4 of the automaton 0x11536 (0x1173E-0x11756) gives [0xFFFF9123] = max(table, pedal [0xFFFF912A]) (0x11758-0x11764). 0x20740 (called as 0x20644 from the matrix lookup 0x2061E) raises the matrix pedal [0xFFFF912B] to no lower than [9123]. Factory: with [9060] = 0 zero, otherwise 179 / 153 / 153 / 128 for levels 1-4 (70 / 60 / 60 / 50 % of pedal). Not proven: The physical meaning of [0xFFFF9060] (absolute value of the difference 8D10 - 8C78 with the scale 0x70FD2 by the CAN byte [9156], 0x10F20-0x10F7A) and the conditions for entering state 4 of the automaton 0x11536 (0x1160C-0x1173C) are not worked out, so the mode is not named."
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 70236 (2D16 6×6), пара 19D0 0x824A, читает код напрямую",
-   "description": "Читает 0x1CDCC (в 19D0 через слот каталога 0x9ADC-0x9AF0). Роль в 19D0 не разобрана.",
+   "title": "Запасная педаль по моменту [8D08] и оборотам мотора [8D26] (0x70236)",
+   "description": "Запасная педаль по моменту [8D08] и оборотам мотора [8D26] (бит 5 масок реакции). Если бит 5 слова масок реакции на ошибки [0xFFFF8F34] стоит (0x1CDB4, 0x1532A), педаль [0xFFFF911B] берётся не из CAN [9129], а из 2D16-поиска 0x19F42 по этой таблице: X = момент [0xFFFF8D08] (0, 20, 60, 100, 200, 300), Y = обороты мотора [0xFFFF8D26] (400...5000), результат байтом в [911B] -> [0xFFFF912A] (0x1CDCC-0x1CDE6), то есть педаль для матриц, AGS и защит. Завод: все 36 ячеек равны 153 (60 %). Не доказано: Бит 5 [0xFFFF8F34] в стоке не ставит ни одна из 54 масок 0x7033C, значит в стоковой калибровке запасная педаль не включается, какая ошибка предполагалась (отказ педали по CAN), кодом не показано.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x1CDCC",
+   "confidence": "proven",
+   "proof": "код: 0x1CDCC, 0x1CDD2, 0x1CDDE, 0x1CDE4, 0x1CDE6, 0x1CDB4, 0x1532A",
    "x": {
     "addr": 459322,
     "bits": 16,
@@ -5980,18 +5980,18 @@
     "units_en": "raw"
    },
    "uid": 8305,
-   "title_en": "Unknown 70236 (2D16 6×6), 19D0 pair 0x824A, read by code directly",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: 0x1CDCC."
+   "title_en": "Fallback pedal by torque [8D08] and engine speed [8D26] (0x70236)",
+   "description_en": "Fallback pedal by torque [8D08] and engine speed [8D26] (bit 5 of the reaction masks). If bit 5 of the fault reaction mask word [0xFFFF8F34] is set (0x1CDB4, 0x1532A), the pedal [0xFFFF911B] is taken not from CAN [9129] but from the 2D16 lookup 0x19F42 in this table: X = torque [0xFFFF8D08] (0, 20, 60, 100, 200, 300), Y = engine speed [0xFFFF8D26] (400...5000), the result as a byte in [911B] -> [0xFFFF912A] (0x1CDCC-0x1CDE6), that is the pedal for the matrices, AGS and protections. Factory: all 36 cells equal 153 (60 %). Not proven: Bit 5 of [0xFFFF8F34] is not set in stock by any of the 54 masks 0x7033C, so in the stock calibration the fallback pedal is not enabled; which fault was intended (pedal failure over CAN) is not shown by code."
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 70EF8 (2D8 4×5), пара 19D0 0x8EAC, читает код напрямую",
-   "description": "Читает 0x219E0 (в 19D0 через слот каталога 0x9ADC-0x9AF0). Роль в 19D0 не разобрана.",
+   "title": "Время удержания флага [9104] после запроса понижения по педали (0x70EF8)",
+   "description": "Время удержания флага [9104] после запроса понижения по педали и целевой передаче. Автомат 0x21980: пока целевая передача [915F] ниже текущей [9160], он ставит флаг [0xFFFF9104] и запоминает цель в [916C] (0x219D2-0x219DE). Затем 2D-поиск 0x19BD2 (X = педаль [912A], Y = [916C], 0x219E0-0x219EE) сравнивается со счётчиком [0xFFFF91C9], он растёт до 255 в 0x21E3A-0x21E58, когда таблица не выше счётчика, флаг [9104] сбрасывается (0x219F4-0x219FC). Флаг [9104] это запись 6 арбитра 0x1F200 (0x9FA4, таблица 0x9E00, строка [9160], столбец [916A]): пока он стоит, запрошенная передача выше текущей срезается до текущей. Завод по педали 26 / 38 / 204 / 230: на 1-й 0 / 30 / 20 / 0, на 2-й 0 / 80 / 60 / 0, на 3-й 0 / 50 / 40 / 0, на 4-й и 5-й нули (удержания нет). Не доказано: Единица счётчика [91C9] (шаг d7 функции 0x21DC6-0x21E80) в миллисекунды не переведена. Что [915F] и [916A] есть результат матриц до арбитра, выведено по связи с 0x70B98 и 0x1F200, построчно до матриц не прослежено.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x219E0",
+   "confidence": "proven",
+   "proof": "код: 0x219E0, 0x219EE, 0x219F4, 0x219FC, 0x21E3A, 0x21E54, 0x9FA4, 0x1F200",
    "x": {
     "addr": 462588,
     "bits": 8,
@@ -6033,8 +6033,8 @@
     "units_en": "raw"
    },
    "uid": 8306,
-   "title_en": "Unknown 70EF8 (2D8 4×5), 19D0 pair 0x8EAC, read by code directly",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: 0x219E0."
+   "title_en": "Hold time of flag [9104] after a pedal downshift request (0x70EF8)",
+   "description_en": "Hold time of the flag [9104] after a pedal downshift request and the target gear. The automaton 0x21980: while the target gear [915F] is below the current one [9160], it sets the flag [0xFFFF9104] and stores the target in [916C] (0x219D2-0x219DE). Then the 2D lookup 0x19BD2 (X = pedal [912A], Y = [916C], 0x219E0-0x219EE) is compared with the counter [0xFFFF91C9], which grows up to 255 in 0x21E3A-0x21E58; when the table is not above the counter, the flag [9104] is cleared (0x219F4-0x219FC). The flag [9104] is entry 6 of the arbiter 0x1F200 (0x9FA4, table 0x9E00, row [9160], column [916A]): while it is set, the requested gear above the current one is cut down to the current one. Factory by pedal 26 / 38 / 204 / 230: at 1st 0 / 30 / 20 / 0, at 2nd 0 / 80 / 60 / 0, at 3rd 0 / 50 / 40 / 0, at 4th and 5th zeros (no hold). Not proven: The unit of the counter [91C9] (step d7 of the function 0x21DC6-0x21E80) is not converted to milliseconds. That [915F] and [916A] are the result of the matrices before the arbiter is inferred from the link with 0x70B98 and 0x1F200, it was not traced line by line back to the matrices."
   },
   {
    "kind": "table",
@@ -6093,13 +6093,13 @@
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 71052 (1D16 4×1), слот 0 каталога 0x71BC2",
-   "description": "Слот 0 (0x71BC2) читает 0x185BA. Роль не установлена.",
+   "title": "Порог ускорения колёс 3 и 4 по моменту мотора в детекторе 0x18554 (0x71052)",
+   "description": "Порог ускорения колёс 3 и 4 по моменту мотора в детекторе 0x18554 (бит 6 слова [9061]). 1D16-поиск 0x19A66 по моменту мотора [8D08] из CAN (100, 200, 300, 400) даёт порог 300, 600, 800, 1000. Детектор 0x18554 при [9075] = 0 ставит [9061] бит 6 и [9075] = 1 (0x185EC-0x185F0), если выполнены все условия: колёса 1 и 2 [8D2C] и [8D32] обе меньше [0x70B04] = 30, разность колёс 3 и 4 [8D4A] меньше [0x70B02] = 30, порог из этой таблицы больше [8C80] (0x185BA-0x185D4), и [0x70B00] + [0x70B04] = 40 меньше средней скорости колёс 3 и 4 [8D56] (0x185D6-0x185EA). [8C80] это ускорение [8D56]: только положительный прирост за окно, умноженный на 33 и делённый на длину окна (0x2017A-0x201AA, [8D58] прежнее [8D56]). Скорости колёс [8D2C], [8D32], [8D38], [8D3E] приходят словами по 13 бит кадра ABS 0x1F0 (буфер 0x83C6, 0x1FFF недействительно, 0x1C7C6-0x1CA4A), при недействительном слове или проверке 0x1532A с аргументом 10 берутся из выходного вала [8D18]. Бит 6 [9061] читают только два места: 0x25332 (запрещает включение особого режима [9089], а он запрашивает программу P7 кодом 6 арбитра 0x1ED10) и 0x220F4 (запрещает автомат [9087], ставящий флаги [9107], [9108] для выбора переключений 0x20544). Бит снимается, когда хотя бы одно из колёс 1-2 не меньше 30 и разность колёс 3-4 не меньше 30 (0x185F6-0x1861A), а также при включённом [9089] (0x18628). Итого таблица задаёт порог, при котором под большим моментом при почти стоящих колёсах 1-2 и вращающихся колёсах 3-4 логика расхождения скоростей колёс отключается. Не доказано: Что колёса 3 и 4 ведущая ось, по коду не подтверждено (порядок слов кадра 0x1F0). Единицы скорости колёс (13 бит, пересчёт * 0x412 / [0x70A30]) в км/ч не выражены, пороги 30 и 40 даны в этих единицах. Эффект автомата [9087] (флаги [9107], [9108] в 0x20544 и 0x21BBC) до действия с известным смыслом не доведён. Роль программы P7 словами не названа.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x185BA",
+   "confidence": "proven",
+   "proof": "код: 0x185BA 0x185C8 0x185CE 0x185EC 0x185F0 порог и установка бита, [8C80] 0x20186-0x201AA, скорости колёс 0x1C7C6-0x1CA4A и 0x1FC82-0x1FD6C, потребители бита 0x25332 и 0x220F4, арбитр код 6 в 0x1ED10-0x1ED18, таблица пар 0x9A46 (код 6 в программу 7 приоритет 7), матрица k13 запись каталога 8205",
    "x": {
     "addr": 462932,
     "bits": 16,
@@ -6143,18 +6143,18 @@
     "units_en": "raw"
    },
    "uid": 8308,
-   "title_en": "Unknown 71052 (1D16 4×1), slot 0 of the catalog 0x71BC2",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: 0x185BA."
+   "title_en": "Wheel 3 and 4 acceleration threshold by engine torque in detector 0x18554 (0x71052)",
+   "description_en": "Wheel 3 and 4 acceleration threshold by engine torque in the detector 0x18554 (bit 6 of the word [9061]). The 1D16 lookup 0x19A66 by the engine torque [8D08] from CAN (100, 200, 300, 400) gives the threshold 300, 600, 800, 1000. The detector 0x18554 with [9075] = 0 sets [9061] bit 6 and [9075] = 1 (0x185EC-0x185F0) if all conditions hold: wheels 1 and 2 [8D2C] and [8D32] are both below [0x70B04] = 30, the wheel 3 and 4 difference [8D4A] is below [0x70B02] = 30, the threshold from this table is greater than [8C80] (0x185BA-0x185D4), and [0x70B00] + [0x70B04] = 40 is below the mean speed of wheels 3 and 4 [8D56] (0x185D6-0x185EA). [8C80] is the acceleration of [8D56]: only the positive increase over the window, multiplied by 33 and divided by the window length (0x2017A-0x201AA, [8D58] is the previous [8D56]). The wheel speeds [8D2C], [8D32], [8D38], [8D3E] arrive as 13-bit words of the ABS frame 0x1F0 (buffer 0x83C6, 0x1FFF is invalid, 0x1C7C6-0x1CA4A); with an invalid word or the check 0x1532A with argument 10 they are taken from the output shaft [8D18]. Bit 6 of [9061] is read in only two places: 0x25332 (forbids turning on the special mode [9089], which requests program P7 with code 6 of the arbiter 0x1ED10) and 0x220F4 (forbids the automaton [9087], which sets the flags [9107], [9108] for the shift selection 0x20544). The bit is cleared when at least one of wheels 1-2 is not below 30 and the wheel 3-4 difference is not below 30 (0x185F6-0x1861A), and also when [9089] is on (0x18628). In total the table sets the threshold at which, under large torque with wheels 1-2 almost stationary and wheels 3-4 spinning, the wheel speed divergence logic is switched off. Not proven: That wheels 3 and 4 are the driven axle is not confirmed by code (word order of the frame 0x1F0). The wheel speed units (13 bits, scaling * 0x412 / [0x70A30]) are not expressed in km/h, the thresholds 30 and 40 are given in these units. The effect of the automaton [9087] (flags [9107], [9108] in 0x20544 and 0x21BBC) is not taken to an action with a known meaning. The role of program P7 is not named in words."
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 71072 (1D8 3×1), слот 2 каталога 0x71BC2",
-   "description": "Слот 2 (0x71BCA) читает 0x1AC50, 0x1ACBC. Роль не установлена.",
+   "title": "Порог «педаль отпущена» по оборотам мотора для автомата 0x1AA48 (0x71072)",
+   "description": "Порог «педаль отпущена» по оборотам мотора для автомата удержания передачи 0x1AA48 (5 / 6 / 8). 1D-поиск 0x198DA по оборотам [0xFFFF9140] (27, 94, 187 = 864, 3008, 5984 об/мин) даёт порог педали 5 / 6 / 8, из него вычитается [0x70194] (0x1AC64, состояние 1) или прибавляется [0x70195] (0x1ACD0, состояние 2), и итог сравнивается с педалью [0xFFFF912A] (0x1AC70, 0x1ACDC). По сравнению автомат [0xFFFF907F] идёт между состояниями и ставит или снимает флаги [0xFFFF90E6] / [0xFFFF90E7] (0x1ABEA-0x1ABF6, 0x1AC40-0x1AC4A, 0x1AD4A-0x1AD4C). Это записи 18 и 19 арбитра 0x1F200 (0xA064 таблица 0x9E00 по [9160], 0xA074 таблица 0x9E24 по [9163], запомненной передаче): запрошенная передача срезается до текущей или до запомненной +1. Не доказано: Условия входа из состояния 0 (0x1AA98-0x1AB46: [9094], [90BD], [9194], скорость педали [911E] против 0x701A8 и 0x70196) разобраны частично, поэтому внешнее название режима не дано (похоже на реакцию на отпускание педали, прямо кодом не доказано). Завод [0x70194] = [0x70195] = 0, гистерезиса нет.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x1AC50 0x1ACBC",
+   "confidence": "proven",
+   "proof": "код: 0x1AC50, 0x1AC5E, 0x1AC70, 0x1ACBC, 0x1ACCA, 0x1ACDC, 0x1AD4A, 0xA064, 0xA074, 0x1F200",
    "x": {
     "addr": 462964,
     "bits": 8,
@@ -6198,18 +6198,18 @@
     "units_en": "raw"
    },
    "uid": 8309,
-   "title_en": "Unknown 71072 (1D8 3×1), slot 2 of the catalog 0x71BC2",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: 0x1AC50, 0x1ACBC."
+   "title_en": "\"Pedal released\" threshold by engine speed for automaton 0x1AA48 (0x71072)",
+   "description_en": "Threshold \"pedal released\" by engine speed for the gear hold automaton 0x1AA48 (5 / 6 / 8). The 1D lookup 0x198DA by the speed [0xFFFF9140] (27, 94, 187 = 864, 3008, 5984 rpm) gives the pedal threshold 5 / 6 / 8, from which [0x70194] is subtracted (0x1AC64, state 1) or [0x70195] is added (0x1ACD0, state 2), and the result is compared with the pedal [0xFFFF912A] (0x1AC70, 0x1ACDC). By the comparison the automaton [0xFFFF907F] moves between states and sets or clears the flags [0xFFFF90E6] / [0xFFFF90E7] (0x1ABEA-0x1ABF6, 0x1AC40-0x1AC4A, 0x1AD4A-0x1AD4C). These are entries 18 and 19 of the arbiter 0x1F200 (0xA064 table 0x9E00 by [9160], 0xA074 table 0x9E24 by [9163], the stored gear): the requested gear is cut down to the current one or to the stored one +1. Not proven: The conditions for entry from state 0 (0x1AA98-0x1AB46: [9094], [90BD], [9194], pedal speed [911E] against 0x701A8 and 0x70196) are only partly worked out, so no external name of the mode is given (it looks like a reaction to pedal release, not directly proven by code). Factory [0x70194] = [0x70195] = 0, there is no hysteresis."
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 7190E (1D8 6×1), слот 30 каталога 0x71BC2",
-   "description": "Слот 30 (0x71C3A) читает 0x18AB2, 0x18B18, 0x18B6E. Роль не установлена.",
+   "title": "Пол педали для матриц в 4-й передаче по n_вых/32 (0x7190E)",
+   "description": "Пол педали для матриц в 4-й передаче по n_вых/32 (51 ... 255). Автомат [0xFFFF9076] (0x18A70): когда текущая передача [0xFFFF8538] (6 заменена на 1) равна 4, 1D-поиск 0x198DA по n_вых/32 [0xFFFF9138] (0, 31, 63, 94, 125, 156) даёт [0xFFFF9127] = 51 / 77 / 102 / 153 / 204 / 255 (0x18AB2-0x18AC2, 0x18B18 при педали не выше [0x70233] = 245, 0x18B6E). 0x20754 (вызов 0x2064A из поиска по матрицам 0x2061E) поднимает педаль матриц [0xFFFF912B] не ниже [9127]. Если передача упала ниже запомненной [9162], [9127] идёт по другой ветке: педаль в момент понижения минус рост скорости x [0x71008] (0x18AD4-0x18B6A). Не доказано: Условия запуска автомата по [0xFFFF9190] и [9078] (0x186EE-0x18736) и ветка без 4-й передачи (0x18BBC) не разобраны, эффект в езде (позднее повышение с 4-й, строка педали выше сдвигает пороги) выведен из устройства матриц, на машине не проверялся.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x18AB2 0x18B18 0x18B6E",
+   "confidence": "proven",
+   "proof": "код: 0x18AB2, 0x18ABC, 0x18AC2, 0x18B18, 0x18B6E, 0x20754, 0x2064A, 0x2061E",
    "x": {
     "addr": 465168,
     "bits": 8,
@@ -6253,18 +6253,18 @@
     "units_en": "raw"
    },
    "uid": 8310,
-   "title_en": "Unknown 7190E (1D8 6×1), slot 30 of the catalog 0x71BC2",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: 0x18AB2, 0x18B18, 0x18B6E."
+   "title_en": "Pedal floor for the matrices in 4th gear by n_out/32 (0x7190E)",
+   "description_en": "Pedal floor for the matrices in 4th gear by n_out/32 (51 ... 255). The automaton [0xFFFF9076] (0x18A70): when the current gear [0xFFFF8538] (6 replaced by 1) equals 4, the 1D lookup 0x198DA by n_out/32 [0xFFFF9138] (0, 31, 63, 94, 125, 156) gives [0xFFFF9127] = 51 / 77 / 102 / 153 / 204 / 255 (0x18AB2-0x18AC2, 0x18B18 at pedal not above [0x70233] = 245, 0x18B6E). 0x20754 (called as 0x2064A from the matrix lookup 0x2061E) raises the matrix pedal [0xFFFF912B] to no lower than [9127]. If the gear dropped below the stored one [9162], [9127] follows another branch: the pedal at the moment of the downshift minus the speed increase x [0x71008] (0x18AD4-0x18B6A). Not proven: The conditions for starting the automaton by [0xFFFF9190] and [9078] (0x186EE-0x18736) and the branch without 4th gear (0x18BBC) are not worked out; the effect in driving (later upshift from 4th, a higher pedal row shifts the thresholds) is inferred from the matrix design and was not checked on the car."
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 7191C (1D8 6×1), слот 31 каталога 0x71BC2",
-   "description": "Слот 31 (0x71C3E) читает 0x1A7BC, 0x1A7FE. Роль не установлена.",
+   "title": "Кривая масштаба порогов нагрузки [9132] в [9133] (0x7191C)",
+   "description": "Кривая масштаба порогов нагрузки [9132] в [9133] (тождественная на заводе). 1D, ось [9132] 0, 20, 40, 60, 80, 100, значения совпадают с осью, то есть [9133] = [9132] (0x1A7BC-0x1A7D0 и 0x1A7FE-0x1A80E, при [9132] = 100 ветка 0x1A7FE). [9132] это сглаженное (3 * старое + новое) / 4 отношение среднего фактического момента мотора из CAN [8D08] к среднему ожидаемому по педали [911B] и оборотам [9140] из карты 0x71C4A (0x1A6A4-0x1A7B2), по умолчанию 100. Функция 0x10FAE находит i как число порогов [9133] * [0x700C4+i] / 100 (6, 10, 11, 15, 18, 24, 255) ниже [8C76] (0x10FB4-0x10FF0) и по таблице 0x8E02 даёт класс [9063] 0..3: при заводском [9133] = 100 класс 1 начинается выше 10, класс 2 выше 15, класс 3 выше 24, при спаде класс держится по младшему полю таблицы (класс 1 до 6). Чем меньше [9133], тем меньше пороги и тем раньше при том же дефиците ускорения [8C76] включается класс. Значит кривая задаёт чувствительность определения нагрузки к тому, насколько мотор отдаёт меньше ожидаемого. Класс [9063] читает арбитр программ 0x1EC1C (0x1EC62-0x1ECAA): классы 1, 2, 3 запрашивают коды 3, 4, 5 при очках AGS [91D6] не выше [0x70888] = 128, [0x70889] = 192, [0x7088A] = 255. Таблица пар 0x09A46 (код, приоритет) переводит коды 3, 4, 5 в программы P4, P5, P6 с приоритетом 11, их 0x1ED3C кладёт в [87CC] (0x1EDC6). Матрицы точек переключения этих программ k00, k01, k02 доказаны в каталоге (записи 8192, 8193, 8194). На заводе кривая тождественная и сама по себе пороги не меняет. Не доказано: Карта 0x71C4A и физический смысл [9132] как отношения фактического момента к ожидаемому выведены из кода колец [85A2] и [85E0], единицы момента [8D08] не названы. Роль программ P4-P6 словами не названа.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x1A7BC 0x1A7FE",
+   "confidence": "proven",
+   "proof": "код: 0x1A7BC 0x1A7C4 0x1A7D0 0x1A7FE 0x10FB8 0x10FC4 0x10FD2 0x10FEE, класс 0x10FF2-0x11010, арбитр 0x1EC62-0x1ECAA, таблица пар 0x9A46, матрицы каталога 8192-8194",
    "x": {
     "addr": 465182,
     "bits": 8,
@@ -6308,18 +6308,18 @@
     "units_en": "raw"
    },
    "uid": 8311,
-   "title_en": "Unknown 7191C (1D8 6×1), slot 31 of the catalog 0x71BC2",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: 0x1A7BC, 0x1A7FE."
+   "title_en": "Load threshold scale curve [9132] to [9133] (0x7191C)",
+   "description_en": "Scale curve of the load thresholds [9132] into [9133] (identity at the factory). 1D, axis [9132] 0, 20, 40, 60, 80, 100, the values coincide with the axis, that is [9133] = [9132] (0x1A7BC-0x1A7D0 and 0x1A7FE-0x1A80E, at [9132] = 100 the branch 0x1A7FE). [9132] is the smoothed (3 * old + new) / 4 ratio of the mean actual engine torque from CAN [8D08] to the mean expected by the pedal [911B] and the speed [9140] from the map 0x71C4A (0x1A6A4-0x1A7B2), by default 100. Function 0x10FAE finds i as the number of thresholds [9133] * [0x700C4+i] / 100 (6, 10, 11, 15, 18, 24, 255) below [8C76] (0x10FB4-0x10FF0) and, via table 0x8E02, gives the class [9063] 0..3: with the factory [9133] = 100, class 1 starts above 10, class 2 above 15, class 3 above 24, and on decay the class is held by the lower field of the table (class 1 down to 6). The smaller [9133], the smaller the thresholds and the earlier the class turns on at the same acceleration deficit [8C76]. So the curve sets the sensitivity of load detection to how much less than expected the engine delivers. The class [9063] is read by the program arbiter 0x1EC1C (0x1EC62-0x1ECAA): classes 1, 2, 3 request codes 3, 4, 5 when the AGS points [91D6] are not above [0x70888] = 128, [0x70889] = 192, [0x7088A] = 255. The pair table 0x09A46 (code, priority) turns codes 3, 4, 5 into programs P4, P5, P6 with priority 11, and 0x1ED3C puts them into [87CC] (0x1EDC6). The shift-point matrices of these programs k00, k01, k02 are proven in the catalog (records 8192, 8193, 8194). At the factory the curve is identity and by itself does not change the thresholds. Not proven: The map 0x71C4A and the physical meaning of [9132] as the ratio of actual to expected torque are inferred from the code of the ring buffers [85A2] and [85E0], the units of the torque [8D08] are not named. The role of programs P4-P6 is not named in words."
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 7192A (2D8 4×2), слот 32 каталога 0x71BC2",
-   "description": "Слот 32 (0x71C42) читает 0x18D70, 0x23C94. Роль не установлена.",
+   "title": "AGS: нижняя граница очков по накопителю [91E7] и ветке D / S (0x7192A)",
+   "description": "AGS: нижняя граница очков по накопителю [91E7] и ветке D / S (D 0...128, S 129...255). 2D-поиск 0x19BD2 (X = накопитель [0xFFFF91E7], Y = ветка [0xFFFF917F]) даёт [0xFFFF9131] (0x18D70-0x18D86). Если очки AGS [0xFFFF91D6] ниже [9131], они поднимаются до него (0x18D88-0x18D8E), а очки дают уровень [915B] и программу. Тот же поиск в 0x23C94-0x23CB0 проверяет новый накопитель: если значение выше очков, [91E7] откатывается к прежнему (0x23CA8-0x23CB0). Завод: ветка D 0 / 43 / 86 / 128, ветка S 129 / 171 / 213 / 255 при [91E7] = 0 / 85 / 170 / 255, то есть D и S не пересекаются, как и зажим очков (D 32...128, S 129...255). Не доказано: AGS-функция 0x19084 в стоке выключена (бит 5 [0x70D39]), работает ли цепочка 0x18D20 в стоке полностью, не проверялось. Из чего складывается накопитель [91E7], кроме [91EC] ([91DE], [91EE], [91DD]), не разбиралось.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x18D70 0x23C94",
+   "confidence": "proven",
+   "proof": "код: 0x18D70, 0x18D78, 0x18D80, 0x18D86, 0x18D8E, 0x23C94, 0x23CA6, 0x23CA8",
    "x": {
     "addr": 465198,
     "bits": 8,
@@ -6361,18 +6361,18 @@
     "units_en": "raw"
    },
    "uid": 8312,
-   "title_en": "Unknown 7192A (2D8 4×2), slot 32 of the catalog 0x71BC2",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: 0x18D70, 0x23C94."
+   "title_en": "AGS: lower bound of points by accumulator [91E7] and D / S branch (0x7192A)",
+   "description_en": "AGS: lower bound of the points by the accumulator [91E7] and the branch D / S (D 0...128, S 129...255). The 2D lookup 0x19BD2 (X = accumulator [0xFFFF91E7], Y = branch [0xFFFF917F]) gives [0xFFFF9131] (0x18D70-0x18D86). If the AGS points [0xFFFF91D6] are below [9131], they are raised to it (0x18D88-0x18D8E), and the points give the level [915B] and the program. The same lookup in 0x23C94-0x23CB0 checks the new accumulator: if the value is above the points, [91E7] is rolled back to the previous one (0x23CA8-0x23CB0). Factory: branch D 0 / 43 / 86 / 128, branch S 129 / 171 / 213 / 255 at [91E7] = 0 / 85 / 170 / 255, that is D and S do not overlap, as does the points clamp (D 32...128, S 129...255). Not proven: The AGS function 0x19084 is off in stock (bit 5 of [0x70D39]); whether the chain 0x18D20 works fully in stock was not checked. What the accumulator [91E7] is made of, besides [91EC] ([91DE], [91EE], [91DD]), was not analysed."
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 7193C (1D8 7×1), слот 33 каталога 0x71BC2",
-   "description": "Слот 33 (0x71C46) читает 0x1E170. Роль не установлена.",
+   "title": "Сопротивление движению по скорости выходного вала (0x7193C)",
+   "description": "Сопротивление движению по скорости выходного вала в расчёте остаточного момента. 1D8 7x1, ось [9138] выходной вал / 32 (0-192), значения 24, 26, 30, 46, 72, 104, 140. В 0x1E170-0x1E19A из момента на выходе [8D00] (момент турбины [8D14] * передаточное число по передаче из 0x41648 / 1000, 0x1E0E6-0x1E10A) вычитается значение этой кривой (указатель 0x71C46, поиск 0x198DA) и добавка [8D16] (в стоке нули), остаток [8D12] умножается на длительность окна и копится в [8228] (0x10D88-0x10D9A). [8228], делённое на длину окна, усредняется по трём окнам в [8D0E] (0x111C8-0x111D8). Ожидаемое ускорение [8D10] = [8D0E] * байт 0x70A60[передача - 1] / 1000 + [0x70A5E] (0x111DE-0x1120E). Дефицит ускорения [8C76] = ([8D10] - [8C78]) * [91DA] / 100 (0x10F2E-0x10F52), [8C78] измеренное ускорение выходного вала (0x1119A-0x111C2). Функция 0x10FAE находит i как число порогов [9133] * [0x700C4+i] / 100 (6, 10, 11, 15, 18, 24, 255) ниже [8C76] (0x10FB4-0x10FF0) и по таблице 0x8E02 даёт класс [9063] 0..3: при заводском [9133] = 100 класс 1 начинается выше 10, класс 2 выше 15, класс 3 выше 24, при спаде класс держится по младшему полю таблицы (класс 1 до 6). Класс [9063] читает арбитр программ 0x1EC1C (0x1EC62-0x1ECAA): классы 1, 2, 3 запрашивают коды 3, 4, 5 при очках AGS [91D6] не выше [0x70888] = 128, [0x70889] = 192, [0x7088A] = 255. Таблица пар 0x09A46 (код, приоритет) переводит коды 3, 4, 5 в программы P4, P5, P6 с приоритетом 11, их 0x1ED3C кладёт в [87CC] (0x1EDC6). Матрицы точек переключения этих программ k00, k01, k02 доказаны в каталоге (записи 8192, 8193, 8194). Значит кривая это расчётное сопротивление движению (качение и воздух) в единицах момента на выходе: чем она больше, тем больше ожидаемое торможение и тем меньше дефицит ускорения. Не доказано: Единицы момента на выходе и сопротивления не названы, разделение сопротивления на качение и воздух сделано по виду кривой (рост к высокой скорости), а не по коду. Добавка [8D16] идёт по 0x701F4 (нули), на стоке её роль не проявляется.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x1E170",
+   "confidence": "proven",
+   "proof": "код: 0x1E0CA 0x1E100 0x1E170 0x1E186 0x1E18C 0x1E19A 0x10D88 0x10D9A 0x111C8 0x1120E 0x10F52 0x10FAE-0x11010, арбитр 0x1EC62-0x1ECAA, таблица пар 0x9A46, матрицы каталога 8192-8194",
    "x": {
     "addr": 465214,
     "bits": 8,
@@ -6416,18 +6416,18 @@
     "units_en": "raw"
    },
    "uid": 8313,
-   "title_en": "Unknown 7193C (1D8 7×1), slot 33 of the catalog 0x71BC2",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: 0x1E170."
+   "title_en": "Driving resistance by output shaft speed (0x7193C)",
+   "description_en": "Driving resistance by output shaft speed in the residual torque calculation. 1D8 7x1, axis [9138] output shaft / 32 (0-192), values 24, 26, 30, 46, 72, 104, 140. In 0x1E170-0x1E19A the value of this curve (pointer 0x71C46, lookup 0x198DA) and the addition [8D16] (zeros in stock) are subtracted from the output torque [8D00] (turbine torque [8D14] * gear ratio by gear from 0x41648 / 1000, 0x1E0E6-0x1E10A), the remainder [8D12] is multiplied by the window length and accumulated in [8228] (0x10D88-0x10D9A). [8228], divided by the window length, is averaged over three windows into [8D0E] (0x111C8-0x111D8). The expected acceleration [8D10] = [8D0E] * byte 0x70A60[gear - 1] / 1000 + [0x70A5E] (0x111DE-0x1120E). The acceleration deficit [8C76] = ([8D10] - [8C78]) * [91DA] / 100 (0x10F2E-0x10F52), [8C78] is the measured output shaft acceleration (0x1119A-0x111C2). Function 0x10FAE finds i as the number of thresholds [9133] * [0x700C4+i] / 100 (6, 10, 11, 15, 18, 24, 255) below [8C76] (0x10FB4-0x10FF0) and, via table 0x8E02, gives the class [9063] 0..3: with the factory [9133] = 100, class 1 starts above 10, class 2 above 15, class 3 above 24, and on decay the class is held by the lower field of the table (class 1 down to 6). The class [9063] is read by the program arbiter 0x1EC1C (0x1EC62-0x1ECAA): classes 1, 2, 3 request codes 3, 4, 5 when the AGS points [91D6] are not above [0x70888] = 128, [0x70889] = 192, [0x7088A] = 255. The pair table 0x09A46 (code, priority) turns codes 3, 4, 5 into programs P4, P5, P6 with priority 11, and 0x1ED3C puts them into [87CC] (0x1EDC6). The shift-point matrices of these programs k00, k01, k02 are proven in the catalog (records 8192, 8193, 8194). So the curve is the calculated driving resistance (rolling and air) in units of output torque: the greater it is, the greater the expected deceleration and the smaller the acceleration deficit. Not proven: The units of output torque and of resistance are not named, the split of the resistance into rolling and air was made by the shape of the curve (growth toward high speed), not by code. The addition [8D16] goes by 0x701F4 (zeros), on stock its role does not show."
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 7194C (2D8 9×6), слот 34 каталога 0x71BC2",
-   "description": "Слот 34 (0x71C4A) читает 0x1A6A4. Роль не установлена.",
+   "title": "Ожидаемый момент мотора по педали и оборотам для порогов нагрузки (0x7194C)",
+   "description": "Ожидаемый момент мотора по педали и оборотам для масштаба порогов нагрузки. 2D8 9x6: ось X педаль [911B] (0-255), ось Y обороты ДВС / 32 [9140] (34-184), значения 24-41. 0x1A6A4 кладёт значение * 8 в кольцо [85A2], рядом фактический момент из CAN [8D08] в кольцо [85E0] (0x1A6E0), за [0x70A58] = 30 отсчётов считается отношение средних (момент * 100 / ожидаемый, предел 255), сглаживается (3 * старое + новое) / 4 в [9132] и через слот 31 (кривая 0x71924, на заводе 1:1) уходит в [9133]. Функция 0x10FAE находит i как число порогов [9133] * [0x700C4+i] / 100 (6, 10, 11, 15, 18, 24, 255) ниже [8C76] (0x10FB4-0x10FF0) и по таблице 0x8E02 даёт класс [9063] 0..3: при заводском [9133] = 100 класс 1 начинается выше 10, класс 2 выше 15, класс 3 выше 24, при спаде класс держится по младшему полю таблицы (класс 1 до 6). Если мотор отдаёт меньше ожидаемого по этой карте, [9133] ниже 100, пороги уменьшаются и класс нагрузки включается при меньшем дефиците ускорения. Класс [9063] читает арбитр программ 0x1EC1C (0x1EC62-0x1ECAA): классы 1, 2, 3 запрашивают коды 3, 4, 5 при очках AGS [91D6] не выше [0x70888] = 128, [0x70889] = 192, [0x7088A] = 255. Таблица пар 0x09A46 (код, приоритет) переводит коды 3, 4, 5 в программы P4, P5, P6 с приоритетом 11, их 0x1ED3C кладёт в [87CC] (0x1EDC6). Матрицы точек переключения этих программ k00, k01, k02 доказаны в каталоге (записи 8192, 8193, 8194). Не доказано: Единицы значений 24-41 (момент мотора в условных долях) не названы, физический смысл вывода о недоборе момента ограничен кодом колец. Роль программ P4-P6 словами не названа.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x1A6A4",
+   "confidence": "proven",
+   "proof": "код: 0x1A6A4 0x1A6B8 0x1A6E0 0x1A6F4 0x1A752 0x1A7AC 0x1A7C4 0x1A7D0 0x10FB8 0x10FD2 0x10FEE, класс 0x10FF2-0x11010, арбитр 0x1EC62-0x1ECAA, таблица пар 0x9A46, матрицы каталога 8192-8194",
    "x": {
     "addr": 465232,
     "bits": 8,
@@ -6469,18 +6469,18 @@
     "units_en": "raw"
    },
    "uid": 8314,
-   "title_en": "Unknown 7194C (2D8 9×6), slot 34 of the catalog 0x71BC2",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: 0x1A6A4."
+   "title_en": "Expected engine torque by pedal and speed for load thresholds (0x7194C)",
+   "description_en": "Expected engine torque by pedal and speed for the load threshold scale. 2D8 9x6: X axis pedal [911B] (0-255), Y axis engine speed / 32 [9140] (34-184), values 24-41. 0x1A6A4 puts the value * 8 into the ring [85A2], next to it the actual torque from CAN [8D08] into the ring [85E0] (0x1A6E0), over [0x70A58] = 30 samples the ratio of the means is computed (torque * 100 / expected, limit 255), smoothed (3 * old + new) / 4 into [9132] and through slot 31 (curve 0x71924, 1:1 at the factory) goes into [9133]. Function 0x10FAE finds i as the number of thresholds [9133] * [0x700C4+i] / 100 (6, 10, 11, 15, 18, 24, 255) below [8C76] (0x10FB4-0x10FF0) and, via table 0x8E02, gives the class [9063] 0..3: with the factory [9133] = 100, class 1 starts above 10, class 2 above 15, class 3 above 24, and on decay the class is held by the lower field of the table (class 1 down to 6). If the engine delivers less than expected by this map, [9133] is below 100, the thresholds decrease and the load class turns on at a smaller acceleration deficit. The class [9063] is read by the program arbiter 0x1EC1C (0x1EC62-0x1ECAA): classes 1, 2, 3 request codes 3, 4, 5 when the AGS points [91D6] are not above [0x70888] = 128, [0x70889] = 192, [0x7088A] = 255. The pair table 0x09A46 (code, priority) turns codes 3, 4, 5 into programs P4, P5, P6 with priority 11, and 0x1ED3C puts them into [87CC] (0x1EDC6). The shift-point matrices of these programs k00, k01, k02 are proven in the catalog (records 8192, 8193, 8194). Not proven: The units of the values 24-41 (engine torque in conventional fractions) are not named, the physical meaning of the conclusion about a torque shortfall is limited by the code of the ring buffers. The role of programs P4-P6 is not named in words."
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 71B1A (1D16 6×1), слот 37 каталога 0x71BC2",
-   "description": "Слот 37 (0x71C56) читает 0x209F2. Роль не установлена.",
+   "title": "Добавка к порогу расхождения скоростей колёс по разности колёс 1 и 2 (0x71B1A)",
+   "description": "Добавка к порогу расхождения скоростей колёс по разности колёс 1 и 2. 1D16 6x1, ось |колесо 1 - колесо 2| [8D46] (0-60), значения 0, 8, 24, 48, 80, 160. Добавка растёт с разностью колёс 1-2, то есть при движении в повороте порог расхождения увеличивается. Скорости колёс [8D2C], [8D32], [8D38], [8D3E] (колёса 1-4) приходят словами по 13 бит кадра ABS 0x1F0 (буфер 0x83C6, 0x1FFF недействительно, 0x1C7C6-0x1CA4A), при недействительном слове или проверке 0x1532A с аргументом 10 берутся из выходного вала [8D18]. 0x1FCB0-0x1FD6C считает [8D4E] = среднее колёс 1-2, [8D46] = модуль разности колёс 1-2, [8D48] и [8D4C] = модуль разности [8D4E] и колеса 3 и колеса 4. Порог = значение кривой по [8D18] (0x71B44, 0x209DE) + значение кривой по [8D46] (0x71B28, 0x209F2). Разность не меньше порога + [0x70CAE] = 8 даёт 1, не больше порога - 8 даёт 0, между ними держится прошлое (0x20A16-0x20A3C). Результаты [91A0] (колесо 3) и [91A1] (колесо 4), [919F] = 2 * [91A1] + [91A0], [919E] = 0 нет расхождения, 1 одно колесо, 3 оба (0x2096A-0x209CE). Флаг [919E] ложится в кольцо из 12 отсчётов ([0x7096D]) и даёт сумму [8CF8] (предел 300, 0x20DBC-0x20E2A). Сумма выше [0x7104A] = 10 при ускорении колёс 1-2 [8C7E] ниже 24 включает особый режим [9089] (0x25332-0x25356), он запрашивает код 6 арбитра (0x1ED10), по таблице пар 0x9A46 программу P7 с приоритетом 7 (матрица k13, запись каталога 8205). Пока [919E] не ноль, счётчик режима [8FC4] не убывает (0x25412), и [919E] читает автомат [9087] (0x22162). Не доказано: Что колёса 3 и 4 ведущая ось, а 1 и 2 ведомая, по коду не подтверждено (порядок слов кадра 0x1F0, сравнение идёт по модулю разности). Единицы скорости колёс (пересчёт * 0x412 / [0x70A30]) в км/ч не выражены. Автомат [9087] (0x22162, флаги [9107], [9108] в выборе переключений 0x20544 и 0x21BBC) до действия с известным смыслом не доведён. Роль программы P7 словами не названа.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x209F2",
+   "confidence": "proven",
+   "proof": "код: 0x209D8, 0x20A42, 0x20966. Пороги и гистерезис 0x209D8-0x20A42, классификация 0x20966-0x209D2, суммирование 0x20DBC-0x20E2A, включение режима 0x25332-0x25356, арбитр код 6 в 0x1ED10-0x1ED18, таблица пар 0x9A46, потребители 0x22162 и 0x25412, скорости колёс 0x1C7C6-0x1CA4A и 0x1FC82-0x1FD6C, матрица k13 запись каталога 8205",
    "x": {
     "addr": 465692,
     "bits": 16,
@@ -6524,18 +6524,18 @@
     "units_en": "raw"
    },
    "uid": 8315,
-   "title_en": "Unknown 71B1A (1D16 6×1), slot 37 of the catalog 0x71BC2",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: 0x209F2."
+   "title_en": "Addition to wheel speed divergence threshold by wheel 1-2 difference (0x71B1A)",
+   "description_en": "Addition to the wheel speed divergence threshold by the difference of wheels 1 and 2. 1D16 6x1, axis |wheel 1 - wheel 2| [8D46] (0-60), values 0, 8, 24, 48, 80, 160. The addition grows with the wheel 1-2 difference, that is when cornering the divergence threshold increases. The wheel speeds [8D2C], [8D32], [8D38], [8D3E] (wheels 1-4) arrive as 13-bit words of the ABS frame 0x1F0 (buffer 0x83C6, 0x1FFF is invalid, 0x1C7C6-0x1CA4A); with an invalid word or the check 0x1532A with argument 10 they are taken from the output shaft [8D18]. 0x1FCB0-0x1FD6C computes [8D4E] = mean of wheels 1-2, [8D46] = absolute difference of wheels 1-2, [8D48] and [8D4C] = absolute difference of [8D4E] and wheel 3 and wheel 4. Threshold = curve value by [8D18] (0x71B44, 0x209DE) + curve value by [8D46] (0x71B28, 0x209F2). A difference not less than threshold + [0x70CAE] = 8 gives 1, not greater than threshold - 8 gives 0, in between the previous value is held (0x20A16-0x20A3C). The results [91A0] (wheel 3) and [91A1] (wheel 4), [919F] = 2 * [91A1] + [91A0], [919E] = 0 no divergence, 1 one wheel, 3 both (0x2096A-0x209CE). The flag [919E] goes into a ring of 12 samples ([0x7096D]) and gives the sum [8CF8] (limit 300, 0x20DBC-0x20E2A). A sum above [0x7104A] = 10 with wheel 1-2 acceleration [8C7E] below 24 turns on the special mode [9089] (0x25332-0x25356), which requests code 6 of the arbiter (0x1ED10), by the pair table 0x9A46 program P7 with priority 7 (matrix k13, catalog record 8205). While [919E] is not zero, the mode counter [8FC4] does not decrease (0x25412), and [919E] is read by the automaton [9087] (0x22162). Not proven: That wheels 3 and 4 are the driven axle and 1 and 2 the undriven one is not confirmed by code (word order of the frame 0x1F0, the comparison goes by the absolute difference). The wheel speed units (scaling * 0x412 / [0x70A30]) are not expressed in km/h. The automaton [9087] (0x22162, flags [9107], [9108] in the shift selection 0x20544 and 0x21BBC) is not taken to an action with a known meaning. The role of program P7 is not named in words."
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 71B34 (1D16 7×1), слот 38 каталога 0x71BC2",
-   "description": "Слот 38 (0x71C5A) читает 0x209DE. Роль не установлена.",
+   "title": "Порог расхождения скоростей колёс по скорости выходного вала (0x71B34)",
+   "description": "Порог расхождения скоростей колёс по скорости выходного вала. 1D16 7x1, ось [8D18] отфильтрованный выходной вал (0-7328), значения 40, 24, 24, 48, 54, 72, 192. Это первая часть порога, к ней прибавляется добавка по разности колёс 1-2. Скорости колёс [8D2C], [8D32], [8D38], [8D3E] (колёса 1-4) приходят словами по 13 бит кадра ABS 0x1F0 (буфер 0x83C6, 0x1FFF недействительно, 0x1C7C6-0x1CA4A), при недействительном слове или проверке 0x1532A с аргументом 10 берутся из выходного вала [8D18]. 0x1FCB0-0x1FD6C считает [8D4E] = среднее колёс 1-2, [8D46] = модуль разности колёс 1-2, [8D48] и [8D4C] = модуль разности [8D4E] и колеса 3 и колеса 4. Порог = значение кривой по [8D18] (0x71B44, 0x209DE) + значение кривой по [8D46] (0x71B28, 0x209F2). Разность не меньше порога + [0x70CAE] = 8 даёт 1, не больше порога - 8 даёт 0, между ними держится прошлое (0x20A16-0x20A3C). Результаты [91A0] (колесо 3) и [91A1] (колесо 4), [919F] = 2 * [91A1] + [91A0], [919E] = 0 нет расхождения, 1 одно колесо, 3 оба (0x2096A-0x209CE). Флаг [919E] ложится в кольцо из 12 отсчётов ([0x7096D]) и даёт сумму [8CF8] (предел 300, 0x20DBC-0x20E2A). Сумма выше [0x7104A] = 10 при ускорении колёс 1-2 [8C7E] ниже 24 включает особый режим [9089] (0x25332-0x25356), он запрашивает код 6 арбитра (0x1ED10), по таблице пар 0x9A46 программу P7 с приоритетом 7 (матрица k13, запись каталога 8205). Пока [919E] не ноль, счётчик режима [8FC4] не убывает (0x25412), и [919E] читает автомат [9087] (0x22162). Не доказано: Что колёса 3 и 4 ведущая ось, а 1 и 2 ведомая, по коду не подтверждено (порядок слов кадра 0x1F0, сравнение идёт по модулю разности). Единицы скорости колёс (пересчёт * 0x412 / [0x70A30]) в км/ч не выражены. Автомат [9087] (0x22162, флаги [9107], [9108] в выборе переключений 0x20544 и 0x21BBC) до действия с известным смыслом не доведён. Роль программы P7 словами не названа.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x209DE",
+   "confidence": "proven",
+   "proof": "код: 0x209D8, 0x20A42, 0x20966. Пороги и гистерезис 0x209D8-0x20A42, классификация 0x20966-0x209D2, суммирование 0x20DBC-0x20E2A, включение режима 0x25332-0x25356, арбитр код 6 в 0x1ED10-0x1ED18, таблица пар 0x9A46, потребители 0x22162 и 0x25412, скорости колёс 0x1C7C6-0x1CA4A и 0x1FC82-0x1FD6C, матрица k13 запись каталога 8205",
    "x": {
     "addr": 465718,
     "bits": 16,
@@ -6579,18 +6579,18 @@
     "units_en": "raw"
    },
    "uid": 8316,
-   "title_en": "Unknown 71B34 (1D16 7×1), slot 38 of the catalog 0x71BC2",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: 0x209DE."
+   "title_en": "Wheel speed divergence threshold by output shaft speed (0x71B34)",
+   "description_en": "Wheel speed divergence threshold by output shaft speed. 1D16 7x1, axis [8D18] filtered output shaft (0-7328), values 40, 24, 24, 48, 54, 72, 192. This is the first part of the threshold, to which the addition by the wheel 1-2 difference is added. The wheel speeds [8D2C], [8D32], [8D38], [8D3E] (wheels 1-4) arrive as 13-bit words of the ABS frame 0x1F0 (buffer 0x83C6, 0x1FFF is invalid, 0x1C7C6-0x1CA4A); with an invalid word or the check 0x1532A with argument 10 they are taken from the output shaft [8D18]. 0x1FCB0-0x1FD6C computes [8D4E] = mean of wheels 1-2, [8D46] = absolute difference of wheels 1-2, [8D48] and [8D4C] = absolute difference of [8D4E] and wheel 3 and wheel 4. Threshold = curve value by [8D18] (0x71B44, 0x209DE) + curve value by [8D46] (0x71B28, 0x209F2). A difference not less than threshold + [0x70CAE] = 8 gives 1, not greater than threshold - 8 gives 0, in between the previous value is held (0x20A16-0x20A3C). The results [91A0] (wheel 3) and [91A1] (wheel 4), [919F] = 2 * [91A1] + [91A0], [919E] = 0 no divergence, 1 one wheel, 3 both (0x2096A-0x209CE). The flag [919E] goes into a ring of 12 samples ([0x7096D]) and gives the sum [8CF8] (limit 300, 0x20DBC-0x20E2A). A sum above [0x7104A] = 10 with wheel 1-2 acceleration [8C7E] below 24 turns on the special mode [9089] (0x25332-0x25356), which requests code 6 of the arbiter (0x1ED10), by the pair table 0x9A46 program P7 with priority 7 (matrix k13, catalog record 8205). While [919E] is not zero, the mode counter [8FC4] does not decrease (0x25412), and [919E] is read by the automaton [9087] (0x22162). Not proven: That wheels 3 and 4 are the driven axle and 1 and 2 the undriven one is not confirmed by code (word order of the frame 0x1F0, the comparison goes by the absolute difference). The wheel speed units (scaling * 0x412 / [0x70A30]) are not expressed in km/h. The automaton [9087] (0x22162, flags [9107], [9108] in the shift selection 0x20544 and 0x21BBC) is not taken to an action with a known meaning. The role of program P7 is not named in words."
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 71B8C (2D16 4×4), слот 42 каталога 0x71BC2",
-   "description": "Слот 42 (0x71C6A) читает 0x22A30. Роль не установлена.",
+   "title": "Поправка расчётного тока EDS по питанию (монитор цепей EDS2-4) (0x71B8C)",
+   "description": "Поправка расчётного тока EDS по питанию (монитор цепей EDS2-4, ошибки 7-9). 2D16 4x4: X = 1000 - обратная связь EDS [8F46] (5-1000), Y = напряжение питания [9000] (6-15 В), значения 140, 147, 161, 172 из 255 (по раскладке растут с напряжением, вдоль X одинаковы). В цикле монитора 0x2287E для EDS2-EDS4 величина (1000 - обр. связь) x [8FFC] / [8F44] (поправка на температуру по ATF [9066]) умножается на это значение / 255 (0x22A30-0x22A5C) и сравнивается с командой EDS [8C3C], [8C40], [8C44] с запасами [702F8] и [702F6]. Расхождение даёт ошибку 7, 8 или 9 через 0x1534C. Не доказано: Единицы тока не установлены (документ 11 это отмечает). Названия ошибок 7-9 в каталоге нет, по порядку цикла это EDS2, EDS3, EDS4. Раскладка значений по осям выведена из порядка в файле.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x22A30",
+   "confidence": "proven",
+   "proof": "код: 0x2287E 0x22932 0x22A08 0x22A28 0x22A30 0x22A40 0x22A54 0x22A5C 0x22A60 0x22A70 0x22A94 0x22AE8 0x1534C 0x0A9AC 0x0A9B0",
    "x": {
     "addr": 465808,
     "bits": 16,
@@ -6632,18 +6632,18 @@
     "units_en": "raw"
    },
    "uid": 8317,
-   "title_en": "Unknown 71B8C (2D16 4×4), slot 42 of the catalog 0x71BC2",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: 0x22A30."
+   "title_en": "EDS calculated current correction by supply (EDS2-4 circuit monitor) (0x71B8C)",
+   "description_en": "EDS calculated current correction by supply voltage (EDS2-4 circuit monitor, faults 7-9). 2D16 4x4: X = 1000 - EDS feedback [8F46] (5-1000), Y = supply voltage [9000] (6-15 V), values 140, 147, 161, 172 of 255 (by layout they grow with voltage, identical along X). In the monitor loop 0x2287E for EDS2-EDS4 the quantity (1000 - feedback) x [8FFC] / [8F44] (temperature correction by ATF [9066]) is multiplied by this value / 255 (0x22A30-0x22A5C) and compared with the EDS command [8C3C], [8C40], [8C44] with the margins [702F8] and [702F6]. A discrepancy gives fault 7, 8 or 9 via 0x1534C. Not proven: The units of the current are not established (document 11 notes this). There is no name for faults 7-9 in the catalog, by the loop order these are EDS2, EDS3, EDS4. The layout of the values over the axes is inferred from the order in the file."
   },
   {
    "kind": "table",
    "title": "[9840.f15] Слагаемое момента C: nAb и 9276 (нули)",
-   "description": "2D16 со знаковыми осями 6x6, читается в 0x40FB4 (0x41114). Ось X: nAb [9270], ось Y: [9276] (из 0x41620, формула не раскрыта). Результат умножается на f13(ATF)*f14(обороты) и идёт в слагаемое [92F4], далее в сумму [92EE] -> [8D02] -> 0x1B8B6 -> [841B]. Смысл величины не установлен; все значения 0. Положение в директориях (по указателям образа): 9840.f15.",
+   "description": "Слагаемое C суммы момента коробки [92EE]: nAb и [9276] (нули). [9840.f15] 2D16 6x6, все нули. 0x41114 берёт X = nAb [9270], Y = [9276] (из 0x41620), результат умножается на f13 (ATF) и f14 (обороты [92F6]) / 100, итог [92F4]. Ветка C считается, если ([9502] не 0 или nT ниже порога поля 0x18), ([9502] не 2 или [950B] = 7) и nAb ниже порога поля 0x30 (0x410AE-0x410CA). Сумма A + B + C пишется в [92EE] (0x41166), копия в [8D02] (0x406E4). Сборка кадра CAN 0x43F в 0x1B8B6: байт = min(255, [8D02] * 255 / [8D0C]) пишется в [841B] и [912D] (0x1B8C8-0x1B8F4). Таблица объектов CAN 0x08E30 даёт для 0x43F передачу из буфера 0xFFFF8414, значит [841B] это байт 7 кадра EGS1. Внутри коробки [8D02], [92EE], [912D] и [841B] других читателей не имеют, значение уходит только блоку мотора. Делитель [8D0C] приходит в мультиплексном байте 0 кадра DME2 0x329 (буфер 0x83DE): младшие 6 бит, селектор в битах 6-7 равен 3, множитель [0x70FD1] = 16 (0x1CCAA-0x1CCC2, 0x1CFB2-0x1CFE4). Байт 7 кадра EGS1 0x43F со стороны мотора: MS43 430069 принимает его в [811C] (0x5475E) и подаёт осью tqconvcan (момент на ГДТ из CAN) в карты добавки ШИМ клапана холостого хода ip_isapwm_add_at__tqconvcan__pvs (0x305A0, вторая ось педаль [E0FE]) и ip_isapwm_add_tq_conv__tqconvcan (0x30600). Сумма [92EE] коробки это момент нагрузки мотора через ГДТ, по нему мотор поднимает воздух на холостом. Не доказано: В документах байт 7 EGS1 не описан (документ 04 §13 и glossary называют байты 0 и 3), документ 11 §13 прямо оставляет физический смысл суммы [92EE] не установленным. Что [8D0C] это опорный момент мотора, по коду тоже не доказано. Формула [9276] в 0x41620 не раскрыта.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x41100 0x41114",
+   "confidence": "proven",
+   "proof": "код: 0x40FB4 0x410AE 0x410C4 0x41100 0x41114 0x4111A 0x41146 0x41166 0x406E4 0x1B8B6 0x1B8C8 0x1B8EE 0x1B8F4 0x1CCAA 0x1CFD4 0x1CFE4 таблица объектов 0x8E30, мотор MS43 430069: 0x5475E, 0x305A4, 0x30604",
    "x": {
     "addr": 491532,
     "bits": 16,
@@ -6686,17 +6686,17 @@
    },
    "uid": 8318,
    "title_en": "[9840.f15] Torque term C: nAb and 9276 (zeros)",
-   "description_en": "Signed-axis 2D16 6x6 read in 0x40FB4 (0x41114). X axis: nAb [9270], Y axis: [9276] (from 0x41620, formula not traced). The result is multiplied by f13(ATF)*f14(speed) and goes to term [92F4], then to the sum [92EE] -> [8D02] -> 0x1B8B6 -> [841B]. Meaning not established; all values are 0. Position in the directories (from image pointers): 9840.f15."
+   "description_en": "Term C of the gearbox torque sum [92EE]: nAb and [9276] (zeros). [9840.f15] 2D16 6x6, all zeros. 0x41114 takes X = nAb [9270], Y = [9276] (from 0x41620), the result is multiplied by f13 (ATF) and f14 (speed [92F6]) / 100, the total is [92F4]. Branch C is computed if ([9502] is not 0 or nT is below the threshold of field 0x18), ([9502] is not 2 or [950B] = 7) and nAb is below the threshold of field 0x30 (0x410AE-0x410CA). The sum A + B + C is written to [92EE] (0x41166), a copy to [8D02] (0x406E4). Assembly of the CAN frame 0x43F in 0x1B8B6: byte = min(255, [8D02] * 255 / [8D0C]) is written to [841B] and [912D] (0x1B8C8-0x1B8F4). The CAN object table 0x08E30 gives for 0x43F a transmission from the buffer 0xFFFF8414, so [841B] is byte 7 of the EGS1 frame. Inside the gearbox [8D02], [92EE], [912D] and [841B] have no other readers, the value goes only to the engine unit. The divisor [8D0C] arrives in the multiplexed byte 0 of the DME2 frame 0x329 (buffer 0x83DE): the low 6 bits, the selector in bits 6-7 equals 3, the multiplier [0x70FD1] = 16 (0x1CCAA-0x1CCC2, 0x1CFB2-0x1CFE4). Byte 7 of the EGS1 frame 0x43F on the engine side: MS43 430069 receives it in [811C] (0x5475E) and feeds it as the axis tqconvcan (torque on the torque converter from CAN) into the idle valve PWM addition maps ip_isapwm_add_at__tqconvcan__pvs (0x305A0, second axis pedal [E0FE]) and ip_isapwm_add_tq_conv__tqconvcan (0x30600). The gearbox sum [92EE] is the engine load torque through the torque converter, and the engine raises the idle air by it. Not proven: Byte 7 of EGS1 is not described in the documents (document 04 §13 and the glossary name bytes 0 and 3), document 11 §13 explicitly leaves the physical meaning of the sum [92EE] not established. That [8D0C] is the engine reference torque is also not proven by code. The formula of [9276] in 0x41620 is not revealed."
   },
   {
    "kind": "table",
    "title": "[9840.f08] Слагаемое момента B: обороты и давление канала 1",
-   "description": "2D16 со знаковыми осями 3x2, читается в 0x40FB4 (0x41074). Ось X: [9284] (обороты двигателя, копия [8D2A]), ось Y: [94ED] = давление канала 1 / 50 (0x481C0). Результат умножается на f10(ATF)/1000 и даёт слагаемое [92F2] суммы [92EE]. Все значения 200; смысл величины не установлен. Положение в директориях (по указателям образа): 9840.f08.",
+   "description": "Слагаемое B суммы момента коробки [92EE]: обороты и давление канала 1. [9840.f08] 2D16 3x2, все значения 200. 0x41074: X = обороты [9284] (копия [8D2A]), Y = давление канала 1 / 50 [94ED] (0x41066-0x4106C), результат умножается на f10 (ATF: 1440, 1080, 720, 0) и делится на 1000, получается [92F2], слагаемое B (считается всегда). Сумма A + B + C пишется в [92EE] (0x41166), копия в [8D02] (0x406E4). Сборка кадра CAN 0x43F в 0x1B8B6: байт = min(255, [8D02] * 255 / [8D0C]) пишется в [841B] и [912D] (0x1B8C8-0x1B8F4). Таблица объектов CAN 0x08E30 даёт для 0x43F передачу из буфера 0xFFFF8414, значит [841B] это байт 7 кадра EGS1. Внутри коробки [8D02], [92EE], [912D] и [841B] других читателей не имеют, значение уходит только блоку мотора. Делитель [8D0C] приходит в мультиплексном байте 0 кадра DME2 0x329 (буфер 0x83DE): младшие 6 бит, селектор в битах 6-7 равен 3, множитель [0x70FD1] = 16 (0x1CCAA-0x1CCC2, 0x1CFB2-0x1CFE4). Байт 7 кадра EGS1 0x43F со стороны мотора: MS43 430069 принимает его в [811C] (0x5475E) и подаёт осью tqconvcan (момент на ГДТ из CAN) в карты добавки ШИМ клапана холостого хода ip_isapwm_add_at__tqconvcan__pvs (0x305A0, вторая ось педаль [E0FE]) и ip_isapwm_add_tq_conv__tqconvcan (0x30600). Сумма [92EE] коробки это момент нагрузки мотора через ГДТ, по нему мотор поднимает воздух на холостом. Не доказано: В документах байт 7 EGS1 не описан (документ 04 §13 и glossary называют байты 0 и 3), документ 11 §13 прямо оставляет физический смысл суммы [92EE] не установленным. Что [8D0C] это опорный момент мотора, по коду тоже не доказано.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x41062 0x41074",
+   "confidence": "proven",
+   "proof": "код: 0x41062 0x41074 0x4108C 0x41094 0x4113C 0x41152 0x41166 0x406E4 0x1B8B6 0x1B8C8 0x1B8EE 0x1B8F4 0x1CCAA 0x1CFD4 0x1CFE4 таблица объектов 0x8E30, мотор MS43 430069: 0x5475E, 0x305A4, 0x30604",
    "x": {
     "addr": 491632,
     "bits": 16,
@@ -6739,17 +6739,17 @@
    },
    "uid": 8319,
    "title_en": "[9840.f08] Torque term B: speed and channel 1 pressure",
-   "description_en": "Signed-axis 2D16 3x2 read in 0x40FB4 (0x41074). X axis: [9284] (engine speed, copy of [8D2A]), Y axis: [94ED] = channel 1 pressure / 50 (0x481C0). The result is multiplied by f10(ATF)/1000 and forms term [92F2] of the sum [92EE]. All values are 200; meaning not established. Position in the directories (from image pointers): 9840.f08."
+   "description_en": "Term B of the gearbox torque sum [92EE]: speed and channel 1 pressure. [9840.f08] 2D16 3x2, all values 200. 0x41074: X = speed [9284] (copy of [8D2A]), Y = channel 1 pressure / 50 [94ED] (0x41066-0x4106C), the result is multiplied by f10 (ATF: 1440, 1080, 720, 0) and divided by 1000, giving [92F2], term B (always computed). The sum A + B + C is written to [92EE] (0x41166), a copy to [8D02] (0x406E4). Assembly of the CAN frame 0x43F in 0x1B8B6: byte = min(255, [8D02] * 255 / [8D0C]) is written to [841B] and [912D] (0x1B8C8-0x1B8F4). The CAN object table 0x08E30 gives for 0x43F a transmission from the buffer 0xFFFF8414, so [841B] is byte 7 of the EGS1 frame. Inside the gearbox [8D02], [92EE], [912D] and [841B] have no other readers, the value goes only to the engine unit. The divisor [8D0C] arrives in the multiplexed byte 0 of the DME2 frame 0x329 (buffer 0x83DE): the low 6 bits, the selector in bits 6-7 equals 3, the multiplier [0x70FD1] = 16 (0x1CCAA-0x1CCC2, 0x1CFB2-0x1CFE4). Byte 7 of the EGS1 frame 0x43F on the engine side: MS43 430069 receives it in [811C] (0x5475E) and feeds it as the axis tqconvcan (torque on the torque converter from CAN) into the idle valve PWM addition maps ip_isapwm_add_at__tqconvcan__pvs (0x305A0, second axis pedal [E0FE]) and ip_isapwm_add_tq_conv__tqconvcan (0x30600). The gearbox sum [92EE] is the engine load torque through the torque converter, and the engine raises the idle air by it. Not proven: Byte 7 of EGS1 is not described in the documents (document 04 §13 and the glossary name bytes 0 and 3), document 11 §13 explicitly leaves the physical meaning of the sum [92EE] not established. That [8D0C] is the engine reference torque is also not proven by code."
   },
   {
    "kind": "table",
    "title": "[9840.f07] Слагаемое момента A: обороты двигателя и nT (нули)",
-   "description": "2D16 со знаковыми осями 6x8, читается в 0x40FB4 (0x41018). Ось X: [92F6] = [9284] (обороты двигателя), ось Y: nT [9272]. Результат умножается на f09(ATF) и f11(nAb) и даёт слагаемое [92F0] суммы [92EE]. Все значения 0; смысл величины не установлен. Положение в директориях (по указателям образа): 9840.f07.",
+   "description": "Слагаемое A суммы момента коробки [92EE]: обороты и nT (нули). [9840.f07] 2D16 6x8, нули. 0x41018: X = [92F6] (равно оборотам [9284]), Y = nT [9272], результат умножается на f09 (ATF) / 100 и f11 (nAb) / 100, итог [92F0]. Ветка A считается, если ([9502] не 0 или nT ниже порога поля 0x18), [92D6] = 0 и [92CC] не 0 (0x40FDA-0x40FF4). Сумма A + B + C пишется в [92EE] (0x41166), копия в [8D02] (0x406E4). Сборка кадра CAN 0x43F в 0x1B8B6: байт = min(255, [8D02] * 255 / [8D0C]) пишется в [841B] и [912D] (0x1B8C8-0x1B8F4). Таблица объектов CAN 0x08E30 даёт для 0x43F передачу из буфера 0xFFFF8414, значит [841B] это байт 7 кадра EGS1. Внутри коробки [8D02], [92EE], [912D] и [841B] других читателей не имеют, значение уходит только блоку мотора. Делитель [8D0C] приходит в мультиплексном байте 0 кадра DME2 0x329 (буфер 0x83DE): младшие 6 бит, селектор в битах 6-7 равен 3, множитель [0x70FD1] = 16 (0x1CCAA-0x1CCC2, 0x1CFB2-0x1CFE4). Байт 7 кадра EGS1 0x43F со стороны мотора: MS43 430069 принимает его в [811C] (0x5475E) и подаёт осью tqconvcan (момент на ГДТ из CAN) в карты добавки ШИМ клапана холостого хода ip_isapwm_add_at__tqconvcan__pvs (0x305A0, вторая ось педаль [E0FE]) и ip_isapwm_add_tq_conv__tqconvcan (0x30600). Сумма [92EE] коробки это момент нагрузки мотора через ГДТ, по нему мотор поднимает воздух на холостом. Не доказано: В документах байт 7 EGS1 не описан (документ 04 §13 и glossary называют байты 0 и 3), документ 11 §13 прямо оставляет физический смысл суммы [92EE] не установленным. Что [8D0C] это опорный момент мотора, по коду тоже не доказано.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x41006 0x41018",
+   "confidence": "proven",
+   "proof": "код: 0x40FB4 0x40FDA 0x40FFA 0x41006 0x41018 0x4103E 0x41136 0x41166 0x406E4 0x1B8B6 0x1B8C8 0x1B8EE 0x1B8F4 0x1CCAA 0x1CFD4 0x1CFE4 таблица объектов 0x8E30, мотор MS43 430069: 0x5475E, 0x305A4, 0x30604",
    "x": {
     "addr": 491658,
     "bits": 16,
@@ -6792,7 +6792,7 @@
    },
    "uid": 8320,
    "title_en": "[9840.f07] Torque term A: engine speed and nT (zeros)",
-   "description_en": "Signed-axis 2D16 6x8 read in 0x40FB4 (0x41018). X axis: [92F6] = [9284] (engine speed), Y axis: nT [9272]. The result is multiplied by f09(ATF) and f11(nAb) and forms term [92F0] of the sum [92EE]. All values are 0; meaning not established. Position in the directories (from image pointers): 9840.f07."
+   "description_en": "Term A of the gearbox torque sum [92EE]: speed and nT (zeros). [9840.f07] 2D16 6x8, zeros. 0x41018: X = [92F6] (equal to the speed [9284]), Y = nT [9272], the result is multiplied by f09 (ATF) / 100 and f11 (nAb) / 100, the total is [92F0]. Branch A is computed if ([9502] is not 0 or nT is below the threshold of field 0x18), [92D6] = 0 and [92CC] is not 0 (0x40FDA-0x40FF4). The sum A + B + C is written to [92EE] (0x41166), a copy to [8D02] (0x406E4). Assembly of the CAN frame 0x43F in 0x1B8B6: byte = min(255, [8D02] * 255 / [8D0C]) is written to [841B] and [912D] (0x1B8C8-0x1B8F4). The CAN object table 0x08E30 gives for 0x43F a transmission from the buffer 0xFFFF8414, so [841B] is byte 7 of the EGS1 frame. Inside the gearbox [8D02], [92EE], [912D] and [841B] have no other readers, the value goes only to the engine unit. The divisor [8D0C] arrives in the multiplexed byte 0 of the DME2 frame 0x329 (buffer 0x83DE): the low 6 bits, the selector in bits 6-7 equals 3, the multiplier [0x70FD1] = 16 (0x1CCAA-0x1CCC2, 0x1CFB2-0x1CFE4). Byte 7 of the EGS1 frame 0x43F on the engine side: MS43 430069 receives it in [811C] (0x5475E) and feeds it as the axis tqconvcan (torque on the torque converter from CAN) into the idle valve PWM addition maps ip_isapwm_add_at__tqconvcan__pvs (0x305A0, second axis pedal [E0FE]) and ip_isapwm_add_tq_conv__tqconvcan (0x30600). The gearbox sum [92EE] is the engine load torque through the torque converter, and the engine raises the idle air by it. Not proven: Byte 7 of EGS1 is not described in the documents (document 04 §13 and the glossary name bytes 0 and 3), document 11 §13 explicitly leaves the physical meaning of the sum [92EE] not established. That [8D0C] is the engine reference torque is also not proven by code."
   },
   {
    "kind": "table",
@@ -6962,12 +6962,12 @@
   {
    "kind": "table",
    "title": "[9840.f10] Слагаемое момента B: множитель по ATF",
-   "description": "1D16 со знаковой осью, читается в 0x40FB4 (0x4108C). Ось X: ATF [92BC]. Значения 1440/1080/720/0 умножают результат f08 и делятся на 1000, получается слагаемое [92F2] суммы [92EE]. Смысл не установлен. Положение в директориях (по указателям образа): 9840.f10.",
+   "description": "Слагаемое B суммы [92EE]: множитель по ATF (f10 корня 9840). 1D16 по ATF [92BC], значения 1440, 1080, 720, 0. Код 0x4108C умножает результат f08 (обороты [9284] и давление канала 1 / 50) на значение и делит на 1000 (0x41090-0x41094), итог [92F2]. С ростом температуры ATF множитель падает до 0, в горячем масле слагаемое B гаснет. Сумма A+B+C пишется в [92EE] (0x41166, обнуляется при [9297]=1), копия в [8D02] (0x406E4), сборка кадра в 0x1B8B6: байт = min(255, [8D02]*255/[8D0C]) в [912D] и в буфер 0xFFFF841B (0x1B8B6-0x1B8F4). Буфер 0xFFFF8414 это передаваемый кадр CAN 0x43F (таблица объектов 0x8E30, первая запись), то есть 841B это байт 7 кадра EGS1. Делитель [8D0C] это принятый кадр CAN 0x329 (буфер 0xFFFF83DE): биты 6-7 байта 0 мультиплексор, при значении 3 биты 0-5 умножаются на байт 0x70FD1 (=16) в 0x1CFD4-0x1CFE4, тот же делитель стоит в масштабе байта 3 того же кадра (0x1BA40). Документы 11 и 04 называют у кадра EGS1 только байт 0 (целевая передача) и байт 3 (снижение момента), байт 7 нигде не назван. Байт 7 кадра EGS1 0x43F со стороны мотора: MS43 430069 принимает его в [811C] (0x5475E) и подаёт осью tqconvcan (момент на ГДТ из CAN) в карты добавки ШИМ клапана холостого хода ip_isapwm_add_at__tqconvcan__pvs (0x305A0, вторая ось педаль [E0FE]) и ip_isapwm_add_tq_conv__tqconvcan (0x30600). Сумма [92EE] коробки это момент нагрузки мотора через ГДТ, по нему мотор поднимает воздух на холостом. Не доказано: Что значит сумма [92EE] (по виду слагаемых похоже на момент потерь коробки в долях опорной величины [8D0C], но это вывод, а не доказательство) и что такое [8D0C] (опорный момент мотора из DME2, мультиплекс 3) не доказано.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x4107E 0x4108C",
+   "confidence": "proven",
+   "proof": "код: 0x4107E 0x4108C 0x41094 0x4113C 0x41152 0x41166 0x406E4 0x1B8B6 0x1B8EE, таблица 0x8E30, 0x1CCA2-0x1CCC2 0x1CFD4-0x1CFE4, мотор MS43 430069: 0x5475E, 0x305A4, 0x30604",
    "x": {
     "addr": 491858,
     "bits": 16,
@@ -7012,17 +7012,17 @@
    },
    "uid": 8324,
    "title_en": "[9840.f10] Torque term B: ATF multiplier",
-   "description_en": "Signed-axis 1D16 read in 0x40FB4 (0x4108C). X axis: ATF [92BC]. Values 1440/1080/720/0 multiply the f08 result and are divided by 1000, giving term [92F2] of the sum [92EE]. Meaning not established. Position in the directories (from image pointers): 9840.f10."
+   "description_en": "Term B of the sum [92EE]: ATF multiplier (f10 of the root 9840). 1D16 by ATF [92BC], values 1440, 1080, 720, 0. The code 0x4108C multiplies the result of f08 (speed [9284] and channel 1 pressure / 50) by the value and divides by 1000 (0x41090-0x41094), the total is [92F2]. As the ATF temperature rises, the multiplier falls to 0, in hot oil term B dies out. The sum A+B+C is written to [92EE] (0x41166, zeroed when [9297]=1), a copy to [8D02] (0x406E4), frame assembly in 0x1B8B6: byte = min(255, [8D02]*255/[8D0C]) into [912D] and into the buffer 0xFFFF841B (0x1B8B6-0x1B8F4). The buffer 0xFFFF8414 is the transmitted CAN frame 0x43F (object table 0x8E30, first entry), that is 841B is byte 7 of the EGS1 frame. The divisor [8D0C] is the received CAN frame 0x329 (buffer 0xFFFF83DE): bits 6-7 of byte 0 are the multiplexer, at value 3 bits 0-5 are multiplied by the byte 0x70FD1 (=16) in 0x1CFD4-0x1CFE4, the same divisor stands in the scale of byte 3 of the same frame (0x1BA40). Documents 11 and 04 name for the EGS1 frame only byte 0 (target gear) and byte 3 (torque reduction), byte 7 is not named anywhere. Byte 7 of the EGS1 frame 0x43F on the engine side: MS43 430069 receives it in [811C] (0x5475E) and feeds it as the axis tqconvcan (torque on the torque converter from CAN) into the idle valve PWM addition maps ip_isapwm_add_at__tqconvcan__pvs (0x305A0, second axis pedal [E0FE]) and ip_isapwm_add_tq_conv__tqconvcan (0x30600). The gearbox sum [92EE] is the engine load torque through the torque converter, and the engine raises the idle air by it. Not proven: What the sum [92EE] means (by the look of the terms it resembles the gearbox loss torque as a fraction of the reference value [8D0C], but this is an inference, not a proof) and what [8D0C] is (the engine reference torque from DME2, multiplex 3) is not proven."
   },
   {
    "kind": "table",
    "title": "[9840.f09] Слагаемое момента A: множитель по ATF (нули)",
-   "description": "1D16 со знаковой осью, читается в 0x40FB4 (0x41030). Ось X: ATF [92BC]. Значение в процентах умножает результат f07, итог идёт в слагаемое [92F0] суммы [92EE]. Все значения 0; смысл не установлен. Положение в директориях (по указателям образа): 9840.f09.",
+   "description": "Слагаемое A суммы [92EE]: множитель по ATF (f09 корня 9840, нули). 1D16 по ATF [92BC], значения нули. Код 0x41030 берёт процент для результата f07 (деление на 100, 0x41034-0x41038), итог идёт в [92F0] и в сумму. Пока все нули, ветка A даёт 0. Сумма A+B+C пишется в [92EE] (0x41166, обнуляется при [9297]=1), копия в [8D02] (0x406E4), сборка кадра в 0x1B8B6: байт = min(255, [8D02]*255/[8D0C]) в [912D] и в буфер 0xFFFF841B (0x1B8B6-0x1B8F4). Буфер 0xFFFF8414 это передаваемый кадр CAN 0x43F (таблица объектов 0x8E30, первая запись), то есть 841B это байт 7 кадра EGS1. Делитель [8D0C] это принятый кадр CAN 0x329 (буфер 0xFFFF83DE): биты 6-7 байта 0 мультиплексор, при значении 3 биты 0-5 умножаются на байт 0x70FD1 (=16) в 0x1CFD4-0x1CFE4, тот же делитель стоит в масштабе байта 3 того же кадра (0x1BA40). Документы 11 и 04 называют у кадра EGS1 только байт 0 (целевая передача) и байт 3 (снижение момента), байт 7 нигде не назван. Байт 7 кадра EGS1 0x43F со стороны мотора: MS43 430069 принимает его в [811C] (0x5475E) и подаёт осью tqconvcan (момент на ГДТ из CAN) в карты добавки ШИМ клапана холостого хода ip_isapwm_add_at__tqconvcan__pvs (0x305A0, вторая ось педаль [E0FE]) и ip_isapwm_add_tq_conv__tqconvcan (0x30600). Сумма [92EE] коробки это момент нагрузки мотора через ГДТ, по нему мотор поднимает воздух на холостом. Не доказано: Что значит сумма [92EE] (по виду слагаемых похоже на момент потерь коробки в долях опорной величины [8D0C], но это вывод, а не доказательство) и что такое [8D0C] (опорный момент мотора из DME2, мультиплекс 3) не доказано.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x41022 0x41030",
+   "confidence": "proven",
+   "proof": "код: 0x41022 0x41030 0x41034 0x41038 0x41136 0x41152 0x41166 0x406E4 0x1B8B6 0x1B8EE, таблица 0x8E30, 0x1CFD4-0x1CFE4, мотор MS43 430069: 0x5475E, 0x305A4, 0x30604",
    "x": {
     "addr": 491876,
     "bits": 16,
@@ -7067,17 +7067,17 @@
    },
    "uid": 8325,
    "title_en": "[9840.f09] Torque term A: ATF multiplier (zeros)",
-   "description_en": "Signed-axis 1D16 read in 0x40FB4 (0x41030). X axis: ATF [92BC]. The percent value multiplies the f07 result; the outcome goes to term [92F0] of the sum [92EE]. All values are 0; meaning not established. Position in the directories (from image pointers): 9840.f09."
+   "description_en": "Term A of the sum [92EE]: ATF multiplier (f09 of the root 9840, zeros). 1D16 by ATF [92BC], values zeros. The code 0x41030 takes the percentage for the result of f07 (division by 100, 0x41034-0x41038), the total goes to [92F0] and into the sum. While all values are zeros, branch A gives 0. The sum A+B+C is written to [92EE] (0x41166, zeroed when [9297]=1), a copy to [8D02] (0x406E4), frame assembly in 0x1B8B6: byte = min(255, [8D02]*255/[8D0C]) into [912D] and into the buffer 0xFFFF841B (0x1B8B6-0x1B8F4). The buffer 0xFFFF8414 is the transmitted CAN frame 0x43F (object table 0x8E30, first entry), that is 841B is byte 7 of the EGS1 frame. The divisor [8D0C] is the received CAN frame 0x329 (buffer 0xFFFF83DE): bits 6-7 of byte 0 are the multiplexer, at value 3 bits 0-5 are multiplied by the byte 0x70FD1 (=16) in 0x1CFD4-0x1CFE4, the same divisor stands in the scale of byte 3 of the same frame (0x1BA40). Documents 11 and 04 name for the EGS1 frame only byte 0 (target gear) and byte 3 (torque reduction), byte 7 is not named anywhere. Byte 7 of the EGS1 frame 0x43F on the engine side: MS43 430069 receives it in [811C] (0x5475E) and feeds it as the axis tqconvcan (torque on the torque converter from CAN) into the idle valve PWM addition maps ip_isapwm_add_at__tqconvcan__pvs (0x305A0, second axis pedal [E0FE]) and ip_isapwm_add_tq_conv__tqconvcan (0x30600). The gearbox sum [92EE] is the engine load torque through the torque converter, and the engine raises the idle air by it. Not proven: What the sum [92EE] means (by the look of the terms it resembles the gearbox loss torque as a fraction of the reference value [8D0C], but this is an inference, not a proof) and what [8D0C] is (the engine reference torque from DME2, multiplex 3) is not proven."
   },
   {
    "kind": "table",
    "title": "[9840.f13] Слагаемое момента C: множитель по ATF (нули)",
-   "description": "1D16 со знаковой осью, читается в 0x40FB4 (0x410E0). Ось X: ATF [92BC]. Результат перемножается с f14 и f15, итог идёт в слагаемое [92F4] суммы [92EE]. Все значения 0; смысл не установлен. Положение в директориях (по указателям образа): 9840.f13.",
+   "description": "Слагаемое C суммы [92EE]: множитель по ATF (f13 корня 9840, нули). 1D16 по ATF [92BC], значения нули. Код 0x410E0 берёт процент, перемножает с f14 (обороты [92F6]) и f15 (nAb и [9276]), делит на 100, итог [92F4]. Пока все нули, ветка C даёт 0. Сумма A+B+C пишется в [92EE] (0x41166, обнуляется при [9297]=1), копия в [8D02] (0x406E4), сборка кадра в 0x1B8B6: байт = min(255, [8D02]*255/[8D0C]) в [912D] и в буфер 0xFFFF841B (0x1B8B6-0x1B8F4). Буфер 0xFFFF8414 это передаваемый кадр CAN 0x43F (таблица объектов 0x8E30, первая запись), то есть 841B это байт 7 кадра EGS1. Делитель [8D0C] это принятый кадр CAN 0x329 (буфер 0xFFFF83DE): биты 6-7 байта 0 мультиплексор, при значении 3 биты 0-5 умножаются на байт 0x70FD1 (=16) в 0x1CFD4-0x1CFE4, тот же делитель стоит в масштабе байта 3 того же кадра (0x1BA40). Документы 11 и 04 называют у кадра EGS1 только байт 0 (целевая передача) и байт 3 (снижение момента), байт 7 нигде не назван. Байт 7 кадра EGS1 0x43F со стороны мотора: MS43 430069 принимает его в [811C] (0x5475E) и подаёт осью tqconvcan (момент на ГДТ из CAN) в карты добавки ШИМ клапана холостого хода ip_isapwm_add_at__tqconvcan__pvs (0x305A0, вторая ось педаль [E0FE]) и ip_isapwm_add_tq_conv__tqconvcan (0x30600). Сумма [92EE] коробки это момент нагрузки мотора через ГДТ, по нему мотор поднимает воздух на холостом. Не доказано: Что значит сумма [92EE] (по виду слагаемых похоже на момент потерь коробки в долях опорной величины [8D0C], но это вывод, а не доказательство) и что такое [8D0C] (опорный момент мотора из DME2, мультиплекс 3) не доказано.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x410D4 0x410E0",
+   "confidence": "proven",
+   "proof": "код: 0x410D4 0x410E0 0x410F2 0x410FA 0x41114 0x41146 0x4114E 0x41166 0x406E4 0x1B8B6 0x1B8EE, таблица 0x8E30, 0x1CFD4-0x1CFE4, мотор MS43 430069: 0x5475E, 0x305A4, 0x30604",
    "x": {
     "addr": 491894,
     "bits": 16,
@@ -7122,17 +7122,17 @@
    },
    "uid": 8326,
    "title_en": "[9840.f13] Torque term C: ATF multiplier (zeros)",
-   "description_en": "Signed-axis 1D16 read in 0x40FB4 (0x410E0). X axis: ATF [92BC]. The result is multiplied with f14 and f15; the outcome goes to term [92F4] of the sum [92EE]. All values are 0; meaning not established. Position in the directories (from image pointers): 9840.f13."
+   "description_en": "Term C of the sum [92EE]: ATF multiplier (f13 of the root 9840, zeros). 1D16 by ATF [92BC], values zeros. The code 0x410E0 takes the percentage, multiplies it with f14 (speed [92F6]) and f15 (nAb and [9276]), divides by 100, the total is [92F4]. While all values are zeros, branch C gives 0. The sum A+B+C is written to [92EE] (0x41166, zeroed when [9297]=1), a copy to [8D02] (0x406E4), frame assembly in 0x1B8B6: byte = min(255, [8D02]*255/[8D0C]) into [912D] and into the buffer 0xFFFF841B (0x1B8B6-0x1B8F4). The buffer 0xFFFF8414 is the transmitted CAN frame 0x43F (object table 0x8E30, first entry), that is 841B is byte 7 of the EGS1 frame. The divisor [8D0C] is the received CAN frame 0x329 (buffer 0xFFFF83DE): bits 6-7 of byte 0 are the multiplexer, at value 3 bits 0-5 are multiplied by the byte 0x70FD1 (=16) in 0x1CFD4-0x1CFE4, the same divisor stands in the scale of byte 3 of the same frame (0x1BA40). Documents 11 and 04 name for the EGS1 frame only byte 0 (target gear) and byte 3 (torque reduction), byte 7 is not named anywhere. Byte 7 of the EGS1 frame 0x43F on the engine side: MS43 430069 receives it in [811C] (0x5475E) and feeds it as the axis tqconvcan (torque on the torque converter from CAN) into the idle valve PWM addition maps ip_isapwm_add_at__tqconvcan__pvs (0x305A0, second axis pedal [E0FE]) and ip_isapwm_add_tq_conv__tqconvcan (0x30600). The gearbox sum [92EE] is the engine load torque through the torque converter, and the engine raises the idle air by it. Not proven: What the sum [92EE] means (by the look of the terms it resembles the gearbox loss torque as a fraction of the reference value [8D0C], but this is an inference, not a proof) and what [8D0C] is (the engine reference torque from DME2, multiplex 3) is not proven."
   },
   {
    "kind": "table",
    "title": "[9840.f11] Слагаемое момента A: множитель по nAb (100%)",
-   "description": "1D16 со знаковой осью, читается в 0x40FB4 (0x4104A). Ось X: nAb [9270]. Значение в процентах (везде 100) умножает результат f07*f09, итог идёт в слагаемое [92F0] суммы [92EE]. Смысл не установлен. Положение в директориях (по указателям образа): 9840.f11.",
+   "description": "Слагаемое A суммы [92EE]: множитель по nAb (f11 корня 9840, 100 процентов). 1D16 по nAb [9270], везде 100. Код 0x4104A берёт процент для произведения f07 на f09 (деление на 100, 0x41050), итог [92F0]. При 100 процентах ветку A не меняет. Сумма A+B+C пишется в [92EE] (0x41166, обнуляется при [9297]=1), копия в [8D02] (0x406E4), сборка кадра в 0x1B8B6: байт = min(255, [8D02]*255/[8D0C]) в [912D] и в буфер 0xFFFF841B (0x1B8B6-0x1B8F4). Буфер 0xFFFF8414 это передаваемый кадр CAN 0x43F (таблица объектов 0x8E30, первая запись), то есть 841B это байт 7 кадра EGS1. Делитель [8D0C] это принятый кадр CAN 0x329 (буфер 0xFFFF83DE): биты 6-7 байта 0 мультиплексор, при значении 3 биты 0-5 умножаются на байт 0x70FD1 (=16) в 0x1CFD4-0x1CFE4, тот же делитель стоит в масштабе байта 3 того же кадра (0x1BA40). Документы 11 и 04 называют у кадра EGS1 только байт 0 (целевая передача) и байт 3 (снижение момента), байт 7 нигде не назван. Байт 7 кадра EGS1 0x43F со стороны мотора: MS43 430069 принимает его в [811C] (0x5475E) и подаёт осью tqconvcan (момент на ГДТ из CAN) в карты добавки ШИМ клапана холостого хода ip_isapwm_add_at__tqconvcan__pvs (0x305A0, вторая ось педаль [E0FE]) и ip_isapwm_add_tq_conv__tqconvcan (0x30600). Сумма [92EE] коробки это момент нагрузки мотора через ГДТ, по нему мотор поднимает воздух на холостом. Не доказано: Что значит сумма [92EE] (по виду слагаемых похоже на момент потерь коробки в долях опорной величины [8D0C], но это вывод, а не доказательство) и что такое [8D0C] (опорный момент мотора из DME2, мультиплекс 3) не доказано.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x4103E 0x4104A",
+   "confidence": "proven",
+   "proof": "код: 0x4103E 0x4104A 0x41050 0x41136 0x41152 0x41166 0x406E4 0x1B8B6 0x1B8EE, таблица 0x8E30, 0x1CFD4-0x1CFE4, мотор MS43 430069: 0x5475E, 0x305A4, 0x30604",
    "x": {
     "addr": 491912,
     "bits": 16,
@@ -7177,7 +7177,7 @@
    },
    "uid": 8327,
    "title_en": "[9840.f11] Torque term A: nAb multiplier (100%)",
-   "description_en": "Signed-axis 1D16 read in 0x40FB4 (0x4104A). X axis: nAb [9270]. The percent value (100 everywhere) multiplies the f07*f09 result; the outcome goes to term [92F0] of the sum [92EE]. Meaning not established. Position in the directories (from image pointers): 9840.f11."
+   "description_en": "Term A of the sum [92EE]: nAb multiplier (f11 of the root 9840, 100 percent). 1D16 by nAb [9270], 100 everywhere. The code 0x4104A takes the percentage for the product of f07 and f09 (division by 100, 0x41050), the total is [92F0]. At 100 percent it does not change branch A. The sum A+B+C is written to [92EE] (0x41166, zeroed when [9297]=1), a copy to [8D02] (0x406E4), frame assembly in 0x1B8B6: byte = min(255, [8D02]*255/[8D0C]) into [912D] and into the buffer 0xFFFF841B (0x1B8B6-0x1B8F4). The buffer 0xFFFF8414 is the transmitted CAN frame 0x43F (object table 0x8E30, first entry), that is 841B is byte 7 of the EGS1 frame. The divisor [8D0C] is the received CAN frame 0x329 (buffer 0xFFFF83DE): bits 6-7 of byte 0 are the multiplexer, at value 3 bits 0-5 are multiplied by the byte 0x70FD1 (=16) in 0x1CFD4-0x1CFE4, the same divisor stands in the scale of byte 3 of the same frame (0x1BA40). Documents 11 and 04 name for the EGS1 frame only byte 0 (target gear) and byte 3 (torque reduction), byte 7 is not named anywhere. Byte 7 of the EGS1 frame 0x43F on the engine side: MS43 430069 receives it in [811C] (0x5475E) and feeds it as the axis tqconvcan (torque on the torque converter from CAN) into the idle valve PWM addition maps ip_isapwm_add_at__tqconvcan__pvs (0x305A0, second axis pedal [E0FE]) and ip_isapwm_add_tq_conv__tqconvcan (0x30600). The gearbox sum [92EE] is the engine load torque through the torque converter, and the engine raises the idle air by it. Not proven: What the sum [92EE] means (by the look of the terms it resembles the gearbox loss torque as a fraction of the reference value [8D0C], but this is an inference, not a proof) and what [8D0C] is (the engine reference torque from DME2, multiplex 3) is not proven."
   },
   {
    "kind": "table",
@@ -7237,12 +7237,12 @@
   {
    "kind": "table",
    "title": "[9840.f14] Слагаемое момента C: множитель по оборотам (нули)",
-   "description": "1D16 со знаковой осью, читается в 0x40FB4 (0x410F2). Ось X: [92F6] = [9284] (обороты двигателя, 500..1200). Результат перемножается с f13 и f15, итог идёт в слагаемое [92F4] суммы [92EE]. Все значения 0; смысл не установлен. Положение в директориях (по указателям образа): 9840.f14.",
+   "description": "Слагаемое C суммы [92EE]: множитель по оборотам (f14 корня 9840, нули). 1D16 по оборотам мотора [92F6]=[9284] (500..1200). Читает 0x40FB4 (0x410F2), результат перемножается с f13 по ATF (0x410E0) и с f15 по nAb и [9276] (0x41114) и даёт слагаемое [92F4]. Все значения 0, слагаемое равно 0. Сумма A+B+C пишется в [92EE] (0x41166, обнуляется при [9297]=1), копия в [8D02] (0x406E4), сборка кадра в 0x1B8B6: байт = min(255, [8D02]*255/[8D0C]) в [912D] и в буфер 0xFFFF841B (0x1B8B6-0x1B8F4). Буфер 0xFFFF8414 это передаваемый кадр CAN 0x43F (таблица объектов 0x8E30, первая запись), то есть 841B это байт 7 кадра EGS1. Делитель [8D0C] это принятый кадр CAN 0x329 (буфер 0xFFFF83DE): биты 6-7 байта 0 мультиплексор, при значении 3 биты 0-5 умножаются на байт 0x70FD1 (=16) в 0x1CFD4-0x1CFE4, тот же делитель стоит в масштабе байта 3 того же кадра (0x1BA40). Документы 11 и 04 называют у кадра EGS1 только байт 0 (целевая передача) и байт 3 (снижение момента), байт 7 нигде не назван. Байт 7 кадра EGS1 0x43F со стороны мотора: MS43 430069 принимает его в [811C] (0x5475E) и подаёт осью tqconvcan (момент на ГДТ из CAN) в карты добавки ШИМ клапана холостого хода ip_isapwm_add_at__tqconvcan__pvs (0x305A0, вторая ось педаль [E0FE]) и ip_isapwm_add_tq_conv__tqconvcan (0x30600). Сумма [92EE] коробки это момент нагрузки мотора через ГДТ, по нему мотор поднимает воздух на холостом. Не доказано: Что значит сумма [92EE] (по виду слагаемых похоже на момент потерь коробки в долях опорной величины [8D0C], но это вывод, а не доказательство) и что такое [8D0C] (опорный момент мотора из DME2, мультиплекс 3) не доказано.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x410E6 0x410F2",
+   "confidence": "proven",
+   "proof": "код: 0x410E6 0x410F2 0x4114E 0x41166 0x4117A 0x406E4 0x1B8BA 0x1B8C8 0x1B8D4 0x1B8E8 0x1B8F4 0x1CFE4, таблица 0x8E30, 0x1CFD4-0x1CFE4, мотор MS43 430069: 0x5475E, 0x305A4, 0x30604",
    "x": {
     "addr": 491948,
     "bits": 16,
@@ -7287,7 +7287,7 @@
    },
    "uid": 8329,
    "title_en": "[9840.f14] Torque term C: speed multiplier (zeros)",
-   "description_en": "Signed-axis 1D16 read in 0x40FB4 (0x410F2). X axis: [92F6] = [9284] (engine speed, 500..1200). The result is multiplied with f13 and f15; the outcome goes to term [92F4] of the sum [92EE]. All values are 0; meaning not established. Position in the directories (from image pointers): 9840.f14."
+   "description_en": "Term C of the sum [92EE]: speed multiplier (f14 of the root 9840, zeros). 1D16 by engine speed [92F6]=[9284] (500..1200). Read by 0x40FB4 (0x410F2), the result is multiplied with f13 by ATF (0x410E0) and with f15 by nAb and [9276] (0x41114) and gives the term [92F4]. All values are 0, the term equals 0. The sum A+B+C is written to [92EE] (0x41166, zeroed when [9297]=1), a copy to [8D02] (0x406E4), frame assembly in 0x1B8B6: byte = min(255, [8D02]*255/[8D0C]) into [912D] and into the buffer 0xFFFF841B (0x1B8B6-0x1B8F4). The buffer 0xFFFF8414 is the transmitted CAN frame 0x43F (object table 0x8E30, first entry), that is 841B is byte 7 of the EGS1 frame. The divisor [8D0C] is the received CAN frame 0x329 (buffer 0xFFFF83DE): bits 6-7 of byte 0 are the multiplexer, at value 3 bits 0-5 are multiplied by the byte 0x70FD1 (=16) in 0x1CFD4-0x1CFE4, the same divisor stands in the scale of byte 3 of the same frame (0x1BA40). Documents 11 and 04 name for the EGS1 frame only byte 0 (target gear) and byte 3 (torque reduction), byte 7 is not named anywhere. Byte 7 of the EGS1 frame 0x43F on the engine side: MS43 430069 receives it in [811C] (0x5475E) and feeds it as the axis tqconvcan (torque on the torque converter from CAN) into the idle valve PWM addition maps ip_isapwm_add_at__tqconvcan__pvs (0x305A0, second axis pedal [E0FE]) and ip_isapwm_add_tq_conv__tqconvcan (0x30600). The gearbox sum [92EE] is the engine load torque through the torque converter, and the engine raises the idle air by it. Not proven: What the sum [92EE] means (by the look of the terms it resembles the gearbox loss torque as a fraction of the reference value [8D0C], but this is an inference, not a proof) and what [8D0C] is (the engine reference torque from DME2, multiplex 3) is not proven."
   },
   {
    "kind": "table",
@@ -7622,12 +7622,12 @@
   {
    "kind": "table",
    "title": "[9840.f00[6].f00] Порог нагрузки по nMot/32, элемент 6",
-   "description": "1D8, элемент 6 директории [9840].f00, читается в 0x412E4 (0x41300) и в 0x4130C при type=1. Ось X: nMot32 [92BA]. Результат 0x412E4 пишется в [9544], далее [9546] = [92C2]-[9544] и 0x4B57E (сравнение с 9808.f13/f14). Что именно это за режим, не установлено. Положение в директориях (по указателям образа): 9840.f00[6].f00.",
+   "description": "Кривая границы тяга/выбег: порог нагрузки по оборотам мотора. 1D8 (6 точек, значения 62,62,61,56,56,56) по nMot/32 [92BA], элемент 6 директории [9840].f00. Читается 0x412E4 (0x41300) и 0x4130C при type=1 (0x41470-0x4147A) из 0x495AE: к значению прибавляются f01(92BD) и допуск по текущему состоянию, результат сравнивается с нагрузкой [92C2] (она считается из момента по 9840.f04). Если порог не выше нагрузки, это тяга. Результат 0x495AE пишется в [95E2] (0x49C7A): 1 тяга, 0 выбег. [95E2] выбирает запись корня 9808 (0x49C8C), по ней идут все ветки автомата муфты ГДТ. Сырое значение 0x412E4 пишется в [9544] (0x4BB7A), от него [9546]=[92C2]-[9544] (0x4BB86) и проверка 0x4B57E: при попадании нагрузки в полосу вокруг [9544] ШИМ ГДТ [9536] сбрасывается в 0 (0x4B618-0x4B61E). Не доказано: Для type=0 элемент выбирает ROM-таблица 0xE012, не проверено, что она не даёт тоже элемент 6. Допуски f01/f02 и точные границы полосы в 0x4B57E разобраны не до конца.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x412F8 0x41300 0x41470 0x4147A",
+   "confidence": "proven",
+   "proof": "код: 0x412F8 0x41300 0x41470 0x4147A 0x495C8 0x49C7A 0x49C8C 0x4BB6A 0x4BB7A 0x4BB86 0x4B618",
    "x": {
     "addr": 492056,
     "bits": 8,
@@ -7672,7 +7672,7 @@
    },
    "uid": 8336,
    "title_en": "[9840.f00[6].f00] Load threshold vs nMot/32, element 6",
-   "description_en": "1D8, element 6 of directory [9840].f00, read in 0x412E4 (0x41300) and in 0x4130C with type=1. X axis: nMot32 [92BA]. The 0x412E4 result is stored in [9544], then [9546] = [92C2]-[9544] and 0x4B57E (comparison with 9808.f13/f14). Which mode this is, not established. Position in the directories (from image pointers): 9840.f00[6].f00."
+   "description_en": "Pull/coast boundary curve: load threshold by engine speed. 1D8 (6 points, values 62,62,61,56,56,56) by nMot/32 [92BA], element 6 of the directory [9840].f00. Read by 0x412E4 (0x41300) and 0x4130C at type=1 (0x41470-0x4147A) from 0x495AE: f01(92BD) and the tolerance for the current state are added to the value, and the result is compared with the load [92C2] (computed from torque by 9840.f04). If the threshold is not above the load, this is pull. The result of 0x495AE is written to [95E2] (0x49C7A): 1 pull, 0 coast. [95E2] selects the entry of the root 9808 (0x49C8C), by which all branches of the torque converter clutch automaton go. The raw value of 0x412E4 is written to [9544] (0x4BB7A), from it [9546]=[92C2]-[9544] (0x4BB86) and the check 0x4B57E: when the load falls into the band around [9544], the TCC PWM [9536] is reset to 0 (0x4B618-0x4B61E). Not proven: For type=0 the element is chosen by the ROM table 0xE012, it was not checked that it does not also give element 6. The tolerances f01/f02 and the exact band limits in 0x4B57E are not fully worked out."
   },
   {
    "kind": "table",
@@ -50697,13 +50697,13 @@
   },
   {
    "kind": "table",
-   "title": "[983C.f06] [983C.f06] Время состояния 1 автомата [945E] по ATF",
-   "description": "Читает 0x45F6C (0x46050): 1D8 по ATF [0xFFFF92BC]. При значении не больше таймера [0xFFFF9434] автомат [0xFFFF945E] переходит из 1 в 2. Физический смысл состояний не установлен; в образе значения 0. Положение в директориях (по указателям образа): 983C.f06.",
+   "title": "[983C.f06] Время состояния 1 автомата [945E] по ATF",
+   "description": "Длительность состояния 1 автомата [945E] по ATF (f06 записи 983C). 1D8 по ATF [92BC], читается 0x45F6C (0x46050). В состоянии 1 автомат [945E] сравнивает f06 с таймером [9434], когда f06 не выше таймера, идёт переход в состояние 2. Таймер [9434] обнуляется при [94FF] не равном 0 (0x45F82) и при входе в состояние 1 (0x46044). Эффект состояния 1 доказан кодом: в 0x47C46 (0x47C9E) базовое давление берётся константой из записи 984C+0x30 (f12) вместо таблицы по MT4, результат идёт в [93FC] или умножается на 50 и уходит в 0x481A4 (путь 0x47EDE-0x47F1E при [94FE]=[94FF] и [950D]=0). Шлюз 0x47FD8 вызывается из 0x4913C. В образе значения 0 и вход f02 тоже 0, поэтому состояние 1 в стоке недостижимо. Состояние привода [94FF] и прежнее [94FE] пробегают 0..2 (таблица 0xE49A 3x3 по [94FE]*6+[94FF]*2+[950C] даёт код [9501], 0x49260). Автомат [945E] живёт только при [94FF]=0 (0x45F78-0x45F8C), а [94EE] это последнее ненулевое [94FF] (0x47704-0x47744): при [94EE]=0 или 1 автомат стоит в 0, при [94EE]=2 нужны ещё [9502]=1 (таблица 0xE482 по коду рычага [92C3]) и передача [9508] равная 0, 1 или 7 (0x45F90-0x45FC0). Если считать 0 нейтралью или парковкой, 1 вперёд, 2 задним ходом (признаки: проверка [9506]=7 в 0x48E96-0x48EA6 и код передачи 7 как R в документе 11), состояние 1 возможно только после выхода из R в N или P. Это вывод, не доказательство. Не доказано: Физический режим состояния 1 не доказан: нет подтверждения, что 0 в [94FF] это N или P и что [94EE]=2 это R, не расшифрованы [9502] (код рычага) и [9508], не найден потребитель [93FC] с известным смыслом, единицы таймера [9434] (шаг в 0x46A1E). Состояние 2 читает только 0x47C9E (сравнение с 1), то есть его эффекта нет.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x46050",
+   "confidence": "structure",
+   "proof": "структура: 0x46050 0x4603C 0x46044 0x46056 0x4605E 0x47C9E 0x47CA8 0x47FE2 0x4913C 0x47EDE 0x47F0C 0x49260 0x47704",
    "x": {
     "addr": 504670,
     "bits": 8,
@@ -50747,18 +50747,18 @@
     "units_en": "10 ms ticks"
    },
    "uid": 9328,
-   "title_en": "[983C.f06] [983C.f06] State 1 time of automaton [945E] vs ATF",
-   "description_en": "Read by 0x45F6C (0x46050): 1D8 on ATF [0xFFFF92BC]. When the value is not above timer [0xFFFF9434], automaton [0xFFFF945E] goes from 1 to 2. Physical meaning of the states not established; image values are 0. Position in the directories (from image pointers): 983C.f06."
+   "title_en": "[983C.f06] State 1 time of automaton [945E] vs ATF",
+   "description_en": "Duration of state 1 of the automaton [945E] by ATF (f06 of the entry 983C). 1D8 by ATF [92BC], read by 0x45F6C (0x46050). In state 1 the automaton [945E] compares f06 with the timer [9434]; when f06 is not above the timer, the transition to state 2 happens. The timer [9434] is zeroed when [94FF] is not equal to 0 (0x45F82) and on entry to state 1 (0x46044). The effect of state 1 is proven by code: in 0x47C46 (0x47C9E) the base pressure is taken as a constant from the entry 984C+0x30 (f12) instead of the table by MT4, the result goes to [93FC] or is multiplied by 50 and goes to 0x481A4 (path 0x47EDE-0x47F1E at [94FE]=[94FF] and [950D]=0). The gate 0x47FD8 is called from 0x4913C. In the image the values are 0 and the entry f02 is also 0, so state 1 is unreachable in stock. The drive state [94FF] and the previous [94FE] run through 0..2 (the 3x3 table 0xE49A by [94FE]*6+[94FF]*2+[950C] gives the code [9501], 0x49260). The automaton [945E] lives only at [94FF]=0 (0x45F78-0x45F8C), and [94EE] is the last nonzero [94FF] (0x47704-0x47744): at [94EE]=0 or 1 the automaton stays at 0, at [94EE]=2 it also needs [9502]=1 (table 0xE482 by the lever code [92C3]) and the gear [9508] equal to 0, 1 or 7 (0x45F90-0x45FC0). If 0 is taken as neutral or park, 1 as forward, 2 as reverse (signs: the check [9506]=7 in 0x48E96-0x48EA6 and gear code 7 as R in document 11), state 1 is possible only after leaving R into N or P. This is an inference, not a proof. Not proven: The physical mode of state 1 is not proven: there is no confirmation that 0 in [94FF] is N or P and that [94EE]=2 is R, [9502] (lever code) and [9508] are not decoded, no consumer of [93FC] with a known meaning was found, the units of the timer [9434] (step in 0x46A1E). State 2 is read only by 0x47C9E (comparison with 1), that is it has no effect."
   },
   {
    "kind": "table",
-   "title": "[983C.f02] [983C.f02] Порог входа в состояние 1 автомата [945E] по ATF",
-   "description": "Читает 0x45F6C (0x46028): 1D16u по ATF [0xFFFF92BC]. Значение сравнивается с таймером [0xFFFF9434]; если оно больше, автомат [0xFFFF945E] входит в состояние 1. Смысл состояния не установлен; в образе значения 0, вход невозможен. Положение в директориях (по указателям образа): 983C.f02.",
+   "title": "[983C.f02] Порог входа в состояние 1 автомата [945E] по ATF",
+   "description": "Окно входа в состояние 1 автомата [945E] по ATF (f02 записи 983C). 1D16u по ATF [92BC], читается 0x45F6C (0x46028) в состоянии 0. Значение сравнивается с таймером [9434], если оно больше, [945E] становится 1. Вход возможен, если [94FF]=0, педаль [92BF] ниже порога 983C f03 (+0x0C), nAb [9270] ниже f04 (+0x10), обороты мотора [9282] ниже f05 (+0x14) и выполнены условия по [94EE], [9502], [9508]. Состояние 1 подменяет базовое давление в 0x47C46 константой 984C f12 (0x47C9E). В образе значения 0, вход невозможен. Состояние привода [94FF] и прежнее [94FE] пробегают 0..2 (таблица 0xE49A 3x3 по [94FE]*6+[94FF]*2+[950C] даёт код [9501], 0x49260). Автомат [945E] живёт только при [94FF]=0 (0x45F78-0x45F8C), а [94EE] это последнее ненулевое [94FF] (0x47704-0x47744): при [94EE]=0 или 1 автомат стоит в 0, при [94EE]=2 нужны ещё [9502]=1 (таблица 0xE482 по коду рычага [92C3]) и передача [9508] равная 0, 1 или 7 (0x45F90-0x45FC0). Если считать 0 нейтралью или парковкой, 1 вперёд, 2 задним ходом (признаки: проверка [9506]=7 в 0x48E96-0x48EA6 и код передачи 7 как R в документе 11), состояние 1 возможно только после выхода из R в N или P. Это вывод, не доказательство. Не доказано: Режим (педаль, nAb и обороты ниже порогов при [94FF]=0) похож на холостой ход с остановом после R, но физический смысл состояния 1 и значения f03, f04, f05, f12 не доказаны, скаляры записей 983C и 984C в каталог не входят и их величины не прочитаны. Единицы таймера [9434] не установлены.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x46028",
+   "confidence": "structure",
+   "proof": "структура: 0x45F78 0x45FE6 0x45FEC 0x4600A 0x4601A 0x46028 0x46030 0x46034 0x47C9E 0x45F90 0x45FC4 0x47704",
    "x": {
     "addr": 504678,
     "bits": 16,
@@ -50802,8 +50802,8 @@
     "units_en": "10 ms ticks"
    },
    "uid": 9329,
-   "title_en": "[983C.f02] [983C.f02] Entry threshold to state 1 of automaton [945E] vs ATF",
-   "description_en": "Read by 0x45F6C (0x46028): 1D16u on ATF [0xFFFF92BC]. The value is compared with timer [0xFFFF9434]; if greater, automaton [0xFFFF945E] enters state 1. State meaning not established; image values are 0, entry impossible. Position in the directories (from image pointers): 983C.f02."
+   "title_en": "[983C.f02] Entry threshold to state 1 of automaton [945E] vs ATF",
+   "description_en": "Entry window to state 1 of the automaton [945E] by ATF (f02 of the entry 983C). 1D16u by ATF [92BC], read by 0x45F6C (0x46028) in state 0. The value is compared with the timer [9434]; if it is greater, [945E] becomes 1. Entry is possible if [94FF]=0, the pedal [92BF] is below the threshold 983C f03 (+0x0C), nAb [9270] is below f04 (+0x10), engine speed [9282] is below f05 (+0x14) and the conditions on [94EE], [9502], [9508] are met. State 1 replaces the base pressure in 0x47C46 with the constant 984C f12 (0x47C9E). In the image the values are 0, entry is impossible. The drive state [94FF] and the previous [94FE] run through 0..2 (the 3x3 table 0xE49A by [94FE]*6+[94FF]*2+[950C] gives the code [9501], 0x49260). The automaton [945E] lives only at [94FF]=0 (0x45F78-0x45F8C), and [94EE] is the last nonzero [94FF] (0x47704-0x47744): at [94EE]=0 or 1 the automaton stays at 0, at [94EE]=2 it also needs [9502]=1 (table 0xE482 by the lever code [92C3]) and the gear [9508] equal to 0, 1 or 7 (0x45F90-0x45FC0). If 0 is taken as neutral or park, 1 as forward, 2 as reverse (signs: the check [9506]=7 in 0x48E96-0x48EA6 and gear code 7 as R in document 11), state 1 is possible only after leaving R into N or P. This is an inference, not a proof. Not proven: The mode (pedal, nAb and engine speed below thresholds at [94FF]=0) resembles idle with a stop after R, but the physical meaning of state 1 and the values f03, f04, f05, f12 are not proven, the scalars of the entries 983C and 984C are not part of the catalog and their values were not read. The units of the timer [9434] are not established."
   },
   {
    "kind": "constant",
@@ -59342,13 +59342,13 @@
   },
   {
    "kind": "table",
-   "title": "[984C.f08] [984C.f08] Порог счётчика 94F5 по ATF",
-   "description": "1D8, читается в 0x47B78 (0x47BFC) в состоянии [94F2]=1. Ось X: ATF [92BC] (10,30,40,80), значения 90,22,10,0. Сравнивается со счётчиком [94F5]; при достижении [94F2] становится 2 и влияет на [94F3] и выбор строки в 0x47D1A. Что обозначает состояние, не установлено. Положение в директориях (по указателям образа): 984C.f08.",
+   "title": "[984C.f08] Порог счётчика 94F5 по ATF",
+   "description": "Предел времени состояния 1 автомата [94F2] по ATF (f08 записи 984C). 1D8 по ATF [92BC] (10, 30, 40, 80 дают 90, 22, 10, 0), читается 0x47B78 (0x47BFC) в состоянии [94F2]=1. Автомат работает при коде [9501]=0x42, это по таблице 0xE49A [94FE]=[94FF]=1 и [950C]=0 (0x49260), вход в 1 при ненулевом байте 984C+0x1C, [950B]=1 (передача 1, по разбору допуска скольжения 9844) и [9272] ниже порога 984C+0x28 (0x47B9C-0x47BC0). Если f08 не больше счётчика [94F5] (байт, растёт на [97F8] в 0x47B14-0x47B22) или [9272] выше порога, состояние 2 (0x47C16), 2 в 3 при [94F5] больше 20 (0x47C1E). Флаг [94F3]=1 в состояниях 1 и 2 (0x47C3A). Эффект состояния 1 в коде: (1) 0x47FB0 при [94F3]=1 возвращает 0 и не вызывает 0x42524 (вызов из выбора передачи 0x49060, 0x49090), (2) в 0x47D1A выбирается вторая строка таблицы 0xE3C8 (0x47D60), в ней для передачи [9508]=1 в канале с d7=0 код 0 заменён на 3, то есть вместо константы 984C f00 идёт давление 984C f09 по ATF, умноженное на 50 (0x47DB0-0x47DE0, значения f09 все нули). При тёплом масле (ATF 80) предел 0, состояние 1 не держится. Не доказано: Режим по условиям (ступень 1, ход вперёд, турбина ниже порога, предел времени сильно растёт на холодном ATF) похож на удержание 1-й передачи и особое давление при холодном старте, но это вывод. Не доказано, что именно запрещает 0x47FB0 через 0x42524 (флаги [93E1] и [93E2] по виду переключения 0x414C0), код [9501]=0x42 как режим не назван, какому элементу и каналу соответствует код 3 и d7=0, единица счётчика [94F5].",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x47BF2 0x47BFC",
+   "confidence": "structure",
+   "proof": "структура: 0x47BF2 0x47BFC 0x47C02 0x47C16 0x47C1E 0x47C3A 0x47FBA 0x47D60 0x49090 0x49260 0x47DB0",
    "x": {
     "addr": 506668,
     "bits": 8,
@@ -59392,8 +59392,8 @@
     "units_en": "counts of [94F5]"
    },
    "uid": 9617,
-   "title_en": "[984C.f08] [984C.f08] Counter 94F5 threshold vs ATF",
-   "description_en": "1D8 read in 0x47B78 (0x47BFC) in state [94F2]=1. X axis: ATF [92BC] (10,30,40,80), values 90,22,10,0. Compared with counter [94F5]; when reached, [94F2] becomes 2 and affects [94F3] and row selection in 0x47D1A. What the state denotes is not established. Position in the directories (from image pointers): 984C.f08."
+   "title_en": "[984C.f08] Counter 94F5 threshold vs ATF",
+   "description_en": "Time limit of state 1 of the automaton [94F2] by ATF (f08 of the entry 984C). 1D8 by ATF [92BC] (10, 30, 40, 80 give 90, 22, 10, 0), read by 0x47B78 (0x47BFC) in state [94F2]=1. The automaton works at the code [9501]=0x42, this is by the table 0xE49A [94FE]=[94FF]=1 and [950C]=0 (0x49260), entry to 1 at a nonzero byte 984C+0x1C, [950B]=1 (gear 1, by the analysis of the slip allowance 9844) and [9272] below the threshold 984C+0x28 (0x47B9C-0x47BC0). If f08 is not greater than the counter [94F5] (a byte, grows by [97F8] in 0x47B14-0x47B22) or [9272] is above the threshold, state 2 (0x47C16), 2 into 3 when [94F5] is greater than 20 (0x47C1E). The flag [94F3]=1 in states 1 and 2 (0x47C3A). The effect of state 1 in code: (1) 0x47FB0 at [94F3]=1 returns 0 and does not call 0x42524 (called from the gear selection 0x49060, 0x49090), (2) in 0x47D1A the second row of the table 0xE3C8 is selected (0x47D60), in which for gear [9508]=1 in the channel with d7=0 the code 0 is replaced by 3, that is instead of the constant 984C f00 the pressure 984C f09 by ATF multiplied by 50 is used (0x47DB0-0x47DE0, the values of f09 are all zeros). With warm oil (ATF 80) the limit is 0, state 1 is not held. Not proven: The mode by its conditions (step 1, forward drive, turbine below the threshold, the time limit grows strongly on cold ATF) resembles holding 1st gear and a special pressure at a cold start, but this is an inference. It is not proven what exactly 0x47FB0 forbids via 0x42524 (flags [93E1] and [93E2] by the look of the shift 0x414C0), the code [9501]=0x42 is not named as a mode, which element and channel correspond to the code 3 and d7=0, the unit of the counter [94F5]."
   },
   {
    "kind": "table",
@@ -61737,12 +61737,12 @@
   {
    "kind": "table",
    "title": "[9808.f73] Порог ШИМ ГДТ от nT для сброса автомата",
-   "description": "Читается 4B48C (lk1D16u), X = nT [9272]. Сравнивается с аргументом ([9536]); при превышении после установки [95F2] ставится бит5 [9519] и [95E0]=0. Физический смысл порога не установлен. Положение в директориях (по указателям образа): 9808.f73.",
+   "description": "Порог ШИМ ГДТ от nT: сброс автомата муфты на выбеге. 1D16u по nT [9272] (значения 1000,1100,1200), читается 0x4B48C (0x4B4CC) из 0x4BB62 (вызов 0x4BC16) с аргументом ШИМ ГДТ [9536]. На выбеге ([95E2]=0) защёлка [95F2] ставится, когда ШИМ ниже f72 (+0x120, 0x4B4AC). Если потом ШИМ выше f73(nT), ставится бит 5 [9519] и [95E0]:=0 (состояние 0 автомата муфты, сброс на такт), функция возвращает 1, и 0x4BB62 отдаёт причину 3 в [95DA] (0x4BC1E, вызовы из состояний автомата 0x4C5D2, 0x4C5E6, 0x4C5F8). То есть ШИМ, поднявшийся выше кривой от оборотов турбины, снимает автомат муфты. Не доказано: Физическая причина порога (от чего защита) не определена. Кто читает [95DA] (0x49424), не прослежено. Единицы порога по шкале ШИМ 8000 (документ 11) не пересчитаны.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x4B4CC 0x4B4D2 0x4B4D6 0x4B4DE",
+   "confidence": "proven",
+   "proof": "код: 0x4B4AC 0x4B4B0 0x4B4CC 0x4B4D2 0x4B4D6 0x4B4DE 0x4BC16 0x4BC1E 0x4C5D2",
    "x": {
     "addr": 508910,
     "bits": 16,
@@ -61787,7 +61787,7 @@
    },
    "uid": 9661,
    "title_en": "[9808.f73] TCC PWM threshold vs nT for state reset",
-   "description_en": "Read by 4B48C (lk1D16u), X = nT [9272]. Compared with the argument ([9536]); when exceeded after [95F2] is set, bit 5 of [9519] is set and [95E0]=0. The physical meaning of the threshold is not established. Position in the directories (from image pointers): 9808.f73."
+   "description_en": "TCC PWM threshold by nT: reset of the clutch automaton on coast. 1D16u by nT [9272] (values 1000,1100,1200), read by 0x4B48C (0x4B4CC) from 0x4BB62 (call 0x4BC16) with the argument TCC PWM [9536]. On coast ([95E2]=0) the latch [95F2] is set when the PWM is below f72 (+0x120, 0x4B4AC). If afterwards the PWM is above f73(nT), bit 5 of [9519] is set and [95E0]:=0 (state 0 of the clutch automaton, reset for one cycle), the function returns 1, and 0x4BB62 gives cause 3 in [95DA] (0x4BC1E, calls from the automaton states 0x4C5D2, 0x4C5E6, 0x4C5F8). That is, a PWM that has risen above the curve of turbine speed resets the clutch automaton. Not proven: The physical reason for the threshold (what it protects against) is not determined. Who reads [95DA] (0x49424) was not traced. The units of the threshold on the PWM scale 8000 (document 11) are not converted."
   },
   {
    "kind": "table",
@@ -61957,12 +61957,12 @@
   {
    "kind": "table",
    "title": "[9808.f117] Порог ШИМ ГДТ от nMot для флага [95E8]",
-   "description": "Читается 4B4F2 (lk1D16u), X = nMot [9282]. Сравнивается с аргументом ([9536]); при выполнении прочих условий (f118, f119, f120, [95E9]) ставятся [95E8]=1 и бит0 [9518]. Смысл флага [95E8] не установлен; в образе константа. Положение в директориях (по указателям образа): 9808.f117.",
+   "description": "Порог ШИМ муфты ГДТ по оборотам мотора: принудительное размыкание. 1D16u по оборотам мотора [9282], две точки 5000 и 5000 при 2000 и 5300 об/мин (шкала ШИМ 8000, 0x1F40 полностью замкнута). Читается 0x4B4F2 (0x4B544), которую 0x4C51A вызывает из состояний 3, 4 и 6 автомата муфты с ШИМ [9536]. Условия: разрешающий байт 9808+0x1E0, тяга [95E2]=1, [9534] и [926E] выше своих порогов (+0x1D8, +0x1DC), ШИМ выше порога из этой таблицы и счётчик [95E9] не ниже порога +0x1E4 (счётчик растёт каждый такт в 0x494B0, при невыполнении условий обнуляется). Тогда [95E8]=1, бит 0 [9518], функция возвращает 1 и 0x4C522 пишет 3 в [95F1]. Читатель [95F1]=3 это 0x4C542-0x4C546 в диспетчере 0x4C4B2: при значении 3 выполняется сброс автомата (0x4C548): состояние [95E0]=0, кандидат [95E3]=1, [95F1]=0. Обработчик состояния 0 (0x4C5AC) обнуляет ШИМ [9536] и берёт [95E0]=[95E3]=1, то есть муфта разомкнута (состояние 1 по документу 11 раздел 15). [9536] через [928E] идёт в канал 2 драйвера, это выход EDS4 муфты ГДТ (документ 11 раздел 15). Итог: если ШИМ муфты слишком высок для текущих оборотов (тяга, сцепление затянуто при низких оборотах), коробка размыкает муфту. Защёлка [95E8] также блокирует проверку 0x4BC28 (0x4BC3C) и удерживается через 0x49B6A (0x49D3E). Функция 0x4BF88 при [95F1]=1 или 3 ничего не делает, при 0 ведёт ШИМ, при 2 снижает ШИМ по [9590]. Не доказано: Не прослежено, как точно снимается защёлка [95E8] (0x49B6A) и что значит бит 0 [9518] (0x4C63C, 0x4C6CA в [955A]). Пороги +0x1D8, +0x1DC, +0x1E4 и разрешающий байт +0x1E0 это скаляры записи 9808 и в каталог не входят. На машине защита не наблюдалась.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x4B544 0x4B54A 0x4B55A 0x4B562",
+   "confidence": "proven",
+   "proof": "код: 0x4B4F2 0x4B544 0x4B54A 0x4B55A 0x4B562 0x4C51A 0x4C522 0x4C542 0x4C548 0x4C5AC 0x4BF88 0x4BC3C 0x49D3E 0x494B0, выход EDS4 по документу 11 раздел 15",
    "x": {
     "addr": 508982,
     "bits": 16,
@@ -62007,7 +62007,7 @@
    },
    "uid": 9665,
    "title_en": "[9808.f117] TCC PWM threshold vs nMot for flag [95E8]",
-   "description_en": "Read by 4B4F2 (lk1D16u), X = nMot [9282]. Compared with the argument ([9536]); when the other conditions (f118, f119, f120, [95E9]) hold, [95E8]=1 and bit 0 of [9518] are set. The meaning of flag [95E8] is not established; a constant in the image. Position in the directories (from image pointers): 9808.f117."
+   "description_en": "TCC clutch PWM threshold by engine speed: forced release. 1D16u by engine speed [9282], two points 5000 and 5000 at 2000 and 5300 rpm (PWM scale 8000, 0x1F40 fully locked). Read by 0x4B4F2 (0x4B544), which 0x4C51A calls from states 3, 4 and 6 of the clutch automaton with the PWM [9536]. Conditions: the enabling byte 9808+0x1E0, pull [95E2]=1, [9534] and [926E] above their thresholds (+0x1D8, +0x1DC), the PWM above the threshold from this table and the counter [95E9] not below the threshold +0x1E4 (the counter grows every cycle in 0x494B0, when the conditions are not met it is zeroed). Then [95E8]=1, bit 0 of [9518], the function returns 1 and 0x4C522 writes 3 into [95F1]. The reader of [95F1]=3 is 0x4C542-0x4C546 in the dispatcher 0x4C4B2: at value 3 the automaton reset is executed (0x4C548): state [95E0]=0, candidate [95E3]=1, [95F1]=0. The state 0 handler (0x4C5AC) zeroes the PWM [9536] and takes [95E0]=[95E3]=1, that is the clutch is open (state 1 per document 11 section 15). [9536] goes via [928E] into channel 2 of the driver, this is the output EDS4 of the torque converter clutch (document 11 section 15). Result: if the clutch PWM is too high for the current engine speed (pull, clutch applied at low speed), the gearbox releases the clutch. The latch [95E8] also blocks the check 0x4BC28 (0x4BC3C) and is held via 0x49B6A (0x49D3E). The function 0x4BF88 at [95F1]=1 or 3 does nothing, at 0 it drives the PWM, at 2 it lowers the PWM by [9590]. Not proven: It was not traced how exactly the latch [95E8] is released (0x49B6A) and what bit 0 of [9518] means (0x4C63C, 0x4C6CA in [955A]). The thresholds +0x1D8, +0x1DC, +0x1E4 and the enabling byte +0x1E0 are scalars of the entry 9808 and are not part of the catalog. The protection was not observed on the car."
   },
   {
    "kind": "table",
@@ -62727,12 +62727,12 @@
   {
    "kind": "table",
    "title": "[9808.f30] Добавка к целевому проскальзыванию по [92C2]",
-   "description": "Читает 49FC2 (0x52298): ось X [92C2] (вычисляется 4038C/40F38 из момента [926E] и педали; смысл не установлен). Результат идёт в [9524] и [95D6] через рампы по [95E4]; [9524] прибавляется к цели в 4A182. Единицы значения выведены (об/мин), не доказаны. Положение в директориях (по указателям образа): 9808.f30.",
+   "description": "Добавка к целевому проскальзыванию ГДТ по нагрузке [92C2]. 1D16 по нагрузке [92C2] (значения 0,100,200,300), читается 0x49FC2 (0x49FDE) из 0x4A2F4. Режим по [95E4]: 0 даёт 0, 1 рампа через 0x5271E к d6 (вес 9808+0x6C), 2 берётся d6 целиком, 3 рампа к 0 (вес +0x74). Результат пишется в [9524] (0x4A2FA). 0x4A182 складывает [9524] с [954E] и опорным проскальзыванием в [9522] (0x4A228), затем в целевое проскальзывание [951E] (0x4A358). [951E] идёт в ПИ-регулятор муфты (0x4B0C6) и копируется в [9292] (0x405D8). Не доказано: Единицы (об/мин) выведены из соседних записей, не доказаны. Смысл значений [95E4] 1..3 не установлен. Читатель [9292] не найден.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x49FCE 0x49FDE 0x4A2FA 0x4A21A",
+   "confidence": "proven",
+   "proof": "код: 0x49FCE 0x49FDE 0x4A01C 0x4A2F4 0x4A2FA 0x4A21A 0x4A228 0x4A358 0x4B0C6 0x405D8",
    "x": {
     "addr": 509160,
     "bits": 16,
@@ -62777,7 +62777,7 @@
    },
    "uid": 9679,
    "title_en": "[9808.f30] Target slip offset vs [92C2]",
-   "description_en": "Read by 49FC2 (0x52298): X axis is [92C2] (computed by 4038C/40F38 from torque [926E] and pedal; meaning not established). The result goes to [9524] and [95D6] via ramps by [95E4]; [9524] is added to the target in 4A182. Value units inferred (rpm), not proven. Position in the directories (from image pointers): 9808.f30."
+   "description_en": "Addition to the TCC target slip by the load [92C2]. 1D16 by the load [92C2] (values 0,100,200,300), read by 0x49FC2 (0x49FDE) from 0x4A2F4. Mode by [95E4]: 0 gives 0, 1 a ramp via 0x5271E to d6 (weight 9808+0x6C), 2 takes d6 whole, 3 a ramp to 0 (weight +0x74). The result is written to [9524] (0x4A2FA). 0x4A182 adds [9524] to [954E] and the reference slip into [9522] (0x4A228), then into the target slip [951E] (0x4A358). [951E] goes into the PI controller of the clutch (0x4B0C6) and is copied to [9292] (0x405D8). Not proven: The units (rpm) are inferred from the neighbouring entries, not proven. The meaning of the [95E4] values 1..3 is not established. The reader of [9292] was not found."
   },
   {
    "kind": "table",
@@ -73515,12 +73515,12 @@
   {
    "kind": "table",
    "title": "[9814.f33] Шаг адаптации по длительности, повыш. (+)",
-   "description": "Читается в 4FA0A (lk1D16u) при [974C]=20. X = [974D] (байт, длительность фазы; единица dt10, перевод в мс не установлен); Y = шаг, прибавляемый к накопителя 9AEA[9753]. Ось X вырождена (100..103, все Y=40), поведение за пределами оси не проверено. Накопитель двигает счётчик 9B0A[9753] на 2, итог [9714] и [9372]. Положение в директориях (по указателям образа): 9814.f33.",
+   "description": "Шаг адаптации давления подвода при повышении (+), по длительности. 1D16u (все 40), читается 0x4FA0A (0x4FAD2) при [974C]=20. Ось X [974D] (байт из счётчика времени [971C], 0x4F5BA), Y прибавляется к накопителю. Накопитель 9AEA[9753] (0x4FAD8), при превышении предела 9814 f18 по [9750]-1 счётчик 9B0A[9753] растёт на 2 до предела f15 (+0x3C, 0x4FAFA-0x4FB18), накопитель обнуляется, пара пишется в энергонезависимую память (0x1DFCA). Счётчик читает 0x4FE50 (0x4FED4, копия в [9714]), 0x4DE58 складывает его с 0x507EE и 0x43454 пишет сумму в [9372]. Функция 0x43404 (вызов 0x43648 в фазах 4 и 5 включаемого элемента) складывает [9372] с поправкой по ATF, и результат пишется в [936E] (0x4348E: a4=[936E], запись 0x4364E), а не в [936A], как считалось раньше. [936E] это база давления включаемого элемента (запись f05 записи 9824, единицы давления со смещением 128): к ней прибавляют 0x43976, 0x43C02 и 0x43C86, далее [93AF] (0x43F10), [93AD] (0x42EC6) и канал [94E9] x 50 (0x47E38-0x47E42, 0x481A4, документ 11 раздел 9). [936A] это байт f07 записи 9824, длительность рампы фазы (0x43644, 0x43878), его читает 0x43C10 как длительность рампы давления, к адаптации он не относится. Итог: шаг (+) в конечном счёте повышает на 2 единицы за срабатывание поправку к давлению включаемого элемента при повышающем переключении (фазы 4 и 5), в пределах f15. Не доказано: Ось X вырождена (100..103, все Y=40), поведение за пределами оси не проверено. Какое условие по турбине (0x4F5BA, 0x4F9D4) даёт [974C]=20 и единицу [974D] в мс не разобрано.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x4FAC6 0x4FAD2",
+   "confidence": "proven",
+   "proof": "код: 0x4FA10 0x4FAB8 0x4FAD2 0x4FAD8 0x4FAFA 0x4FB1E 0x4FED4 0x4DE60 0x43454 0x4345A 0x43648 0x4364E 0x43976 0x42EC6 0x47E38 0x481A4",
    "x": {
     "addr": 512514,
     "bits": 16,
@@ -73565,17 +73565,17 @@
    },
    "uid": 9926,
    "title_en": "[9814.f33] Duration-based adaptation step, upshift (+)",
-   "description_en": "Read in 4FA0A (lk1D16u) when [974C]=20. X = [974D] (byte, phase duration; dt10 unit, conversion to ms not established); Y = step added to accumulator 9AEA[9753]. The X axis is degenerate (100..103, all Y=40); behavior outside the axis not verified. The accumulator moves counter 9B0A[9753] by 2; result [9714] and [9372]. Position in the directories (from image pointers): 9814.f33."
+   "description_en": "Adaptation step of the feed pressure on an upshift (+), by duration. 1D16u (all 40), read by 0x4FA0A (0x4FAD2) at [974C]=20. Axis X [974D] (a byte from the time counter [971C], 0x4F5BA), Y is added to the accumulator. The accumulator 9AEA[9753] (0x4FAD8), when the limit 9814 f18 by [9750]-1 is exceeded, the counter 9B0A[9753] grows by 2 up to the limit f15 (+0x3C, 0x4FAFA-0x4FB18), the accumulator is zeroed, the pair is written to non-volatile memory (0x1DFCA). The counter is read by 0x4FE50 (0x4FED4, copy in [9714]), 0x4DE58 adds it to 0x507EE and 0x43454 writes the sum to [9372]. The function 0x43404 (called as 0x43648 in phases 4 and 5 of the engaging element) adds [9372] to the ATF correction, and the result is written to [936E] (0x4348E: a4=[936E], write 0x4364E), and not to [936A] as was thought before. [936E] is the pressure base of the engaging element (field f05 of the entry 9824, pressure units with an offset of 128): 0x43976, 0x43C02 and 0x43C86 are added to it, then [93AF] (0x43F10), [93AD] (0x42EC6) and the channel [94E9] x 50 (0x47E38-0x47E42, 0x481A4, document 11 section 9). [936A] is the byte f07 of the entry 9824, the ramp duration of the phase (0x43644, 0x43878), it is read by 0x43C10 as the pressure ramp duration, it has no relation to adaptation. In total: the step (+) ultimately raises by 2 units per trigger the correction to the pressure of the engaging element on an upshift (phases 4 and 5), within f15. Not proven: The X axis is degenerate (100..103, all Y=40), behavior outside the axis was not checked. Which turbine condition (0x4F5BA, 0x4F9D4) gives [974C]=20 and the unit of [974D] in ms are not worked out."
   },
   {
    "kind": "table",
    "title": "[9814.f32] Шаг адаптации по длительности, повыш. (-)",
-   "description": "Читается в 4FA0A (lk1D16u) при [974C]=30. X = [974D] (байт, длительность фазы; единица dt10, перевод в мс не установлен); Y = шаг, вычитаемый из накопителя 9AEA[9753]. Ось X вырождена (100..103, все Y=40), поведение за пределами оси не проверено. Накопитель двигает счётчик 9B0A[9753] на 2, итог [9714] и [9372]. Положение в директориях (по указателям образа): 9814.f32.",
+   "description": "Шаг адаптации давления подвода при повышении (-), по длительности. 1D16u (все 40), читается 0x4FA0A (0x4FB6A) при [974C]=30. Ось X [974D]=[974F]-[974D] (0x4FB4A-0x4FB56), Y вычитается из накопителя 9AEA[9753] (0x4FB70). Если накопитель ниже минус предела 9814 f19 по [9750]-1, счётчик 9B0A[9753] уменьшается на 2 до предела f16 (+0x40), накопитель обнуляется, пара пишется в энергонезависимую память (0x1DFCA). Дальше как у шага (+): счётчик читает 0x4FE50, 0x4DE58 суммирует, 0x43454 пишет в [9372], 0x43404 прибавляет к базе и пишет в [936E] (0x4364E), а не в [936A]. [936E] это база давления включаемого элемента, к ней прибавляют 0x43976 и 0x43C02, далее [93AF], [93AD] и канал [94E9] x 50 (0x481A4). Итог: шаг (-) понижает на 2 единицы за срабатывание поправку к давлению включаемого элемента при повышающем переключении (фазы 4 и 5), в пределах f16. Не доказано: Ось X вырождена (100..103, все Y=40). Какое условие по турбине (0x4F5BA, 0x4F95C) даёт [974C]=30 и единицу [974D] в мс не разобрано.",
    "categories": [
     16
    ],
-   "confidence": "unknown",
-   "proof": "код: 0x4FB5E 0x4FB6A",
+   "confidence": "proven",
+   "proof": "код: 0x4FB42 0x4FB4A 0x4FB5E 0x4FB6A 0x4FB70 0x4FB92 0x4FBA6 0x4FED4 0x4DE60 0x43454 0x4345A 0x43648 0x4364E 0x43976 0x42EC6 0x47E38 0x481A4",
    "x": {
     "addr": 512532,
     "bits": 16,
@@ -73620,7 +73620,7 @@
    },
    "uid": 9927,
    "title_en": "[9814.f32] Duration-based adaptation step, upshift (-)",
-   "description_en": "Read in 4FA0A (lk1D16u) when [974C]=30. X = [974D] (byte, phase duration; dt10 unit, conversion to ms not established); Y = step subtracted from accumulator 9AEA[9753]. The X axis is degenerate (100..103, all Y=40); behavior outside the axis not verified. The accumulator moves counter 9B0A[9753] by 2; result [9714] and [9372]. Position in the directories (from image pointers): 9814.f32."
+   "description_en": "Adaptation step of the feed pressure on an upshift (-), by duration. 1D16u (all 40), read by 0x4FA0A (0x4FB6A) at [974C]=30. Axis X [974D]=[974F]-[974D] (0x4FB4A-0x4FB56), Y is subtracted from the accumulator 9AEA[9753] (0x4FB70). If the accumulator is below minus the limit 9814 f19 by [9750]-1, the counter 9B0A[9753] decreases by 2 down to the limit f16 (+0x40), the accumulator is zeroed, the pair is written to non-volatile memory (0x1DFCA). Then as for the step (+): the counter is read by 0x4FE50, summed by 0x4DE58, written by 0x43454 into [9372], 0x43404 adds it to the base and writes into [936E] (0x4364E), and not into [936A]. [936E] is the pressure base of the engaging element, 0x43976 and 0x43C02 are added to it, then [93AF], [93AD] and the channel [94E9] x 50 (0x481A4). In total: the step (-) lowers by 2 units per trigger the correction to the pressure of the engaging element on an upshift (phases 4 and 5), within f16. Not proven: The X axis is degenerate (100..103, all Y=40). Which turbine condition (0x4F5BA, 0x4F95C) gives [974C]=30 and the unit of [974D] in ms are not worked out."
   },
   {
    "kind": "table",
@@ -75478,13 +75478,13 @@
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 70E9E (2D8 5×5)",
-   "description": "Таблица из нарезки калибровки по признаку «оси строго возрастают» (tools/egs_tables.py scan). Ссылок из записей автомата и каталога нет, читателя в коде не искали. Роль не установлена.",
+   "title": "Шаг убывания таймера удержания класса нагрузки 1 (0x70E9E)",
+   "description": "Шаг убывания таймера удержания класса нагрузки 1 по дефициту ускорения и коду передачи. Таблица задаёт, как долго после ухода нагрузки удерживается класс нагрузки 1, а с ним запрос программы P4. Функция 0x10FAE находит i как число порогов [9133] * [0x700C4+i] / 100 (6, 10, 11, 15, 18, 24, 255) ниже [8C76] (0x10FB4-0x10FF0) и по таблице 0x8E02 даёт класс [9063] 0..3: при заводском [9133] = 100 класс 1 начинается выше 10, класс 2 выше 15, класс 3 выше 24, при спаде класс держится по младшему полю таблицы (класс 1 до 6). Когда класс должен упасть с 1 на 0 при [8C76] не меньше нуля (0x11050-0x1105C), он не снимается сразу: при первом проходе [91B7] = 100 (байт 0x70E9C, 0x1108C), флаг [9093] = 1, пока [91B7] не ноль, [9063] остаётся 1 (0x11062-0x1108A). Шаг [91B6] даёт эта 2D8 5x5 через 0x19BD2 (0x11070, 0x11098): ось X младший байт [8C76] 1..5, ось Y код передачи [915F] 0..4, значения 255, 5, 3, 2, 1 (строка кода 0 вся 255, то есть без удержания). Таймер убывает на [91B6] раз в 10 приращений счётчика [8BBA] (0x21F68-0x21F82), при шаге не меньше остатка сразу в ноль. При нуле 0x11062 сбрасывает [9093] и [91B6], класс уходит в 0. Итого удержание длится около 100 / шаг интервалов: 20 при шаге 5, 34 при 3, 50 при 2, 100 при 1, мгновенно при 255. Класс [9063] читает арбитр программ 0x1EC1C (0x1EC62-0x1ECAA): классы 1, 2, 3 запрашивают коды 3, 4, 5 при очках AGS [91D6] не выше [0x70888] = 128, [0x70889] = 192, [0x7088A] = 255. Таблица пар 0x09A46 (код, приоритет) переводит коды 3, 4, 5 в программы P4, P5, P6 с приоритетом 11, их 0x1ED3C кладёт в [87CC] (0x1EDC6). Матрицы точек переключения этих программ k00, k01, k02 доказаны в каталоге (записи 8192, 8193, 8194). Класс 1 запрашивает программу только при очках AGS не выше 128, это диапазон D (в S очки не ниже 129). Не доказано: Длительность приращения счётчика [8BBA] не выражена в мс (документ 11 §13 тоже оставляет тик неизвестным), удержание дано в приращениях. Природа дефицита ускорения (подъём, прицеп, ветер) по коду не разделена. Ветвь [9060] = модуль [8C76] в 2D-поиск 0x70210 и [9123] (читает 0x20740) и второй читатель класса 0x1A81A (автомат [907E], флаг [907D], код 10 арбитра) не разобраны. Роль программ P4-P6 словами не названа, доказаны только их матрицы.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "форма: сканер",
+   "confidence": "proven",
+   "proof": "код: 0x11070, 0x11098, 0x19BD2. Чтение таблицы 0x11070 и 0x11098 через 0x19BD2, результат в [91B6] 0x11086 и 0x110AE, таймер [91B7] 0x1108C и 0x11062, убывание 0x21F68-0x21F82, класс [9063] 0x11010-0x1102E и 0x11038-0x1104C, арбитр 0x1EC62-0x1EC8A и 0x1ED3C-0x1EDC6, таблица пар 0x9A46 (код 3 в программу 4 приоритет 0x0B), пороги очков 0x70888, матрица k00 запись каталога 8192",
    "x": {
     "addr": 462498,
     "bits": 8,
@@ -75526,18 +75526,18 @@
     "units_en": "raw"
    },
    "uid": 9962,
-   "title_en": "Unknown 70E9E (2D8 5×5)",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: shape from the scanner (axes strictly increasing)."
+   "title_en": "Decay step of the hold timer of load class 1 (0x70E9E)",
+   "description_en": "Decay step of the hold timer of load class 1 by acceleration deficit and gear code. The table sets how long after the load goes away load class 1 is held, and with it the request for program P4. Function 0x10FAE finds i as the number of thresholds [9133] * [0x700C4+i] / 100 (6, 10, 11, 15, 18, 24, 255) below [8C76] (0x10FB4-0x10FF0) and, via table 0x8E02, gives the class [9063] 0..3: with the factory [9133] = 100, class 1 starts above 10, class 2 above 15, class 3 above 24, and on decay the class is held by the lower field of the table (class 1 down to 6). When the class should fall from 1 to 0 with [8C76] not less than zero (0x11050-0x1105C), it is not removed at once: on the first pass [91B7] = 100 (byte 0x70E9C, 0x1108C), flag [9093] = 1, while [91B7] is not zero [9063] stays 1 (0x11062-0x1108A). The step [91B6] is given by this 2D8 5x5 via 0x19BD2 (0x11070, 0x11098): X axis low byte of [8C76] 1..5, Y axis gear code [915F] 0..4, values 255, 5, 3, 2, 1 (the row of code 0 is all 255, that is no holding). The timer decreases by [91B6] once per 10 increments of the counter [8BBA] (0x21F68-0x21F82); when the step is not less than the remainder, straight to zero. At zero 0x11062 clears [9093] and [91B6], the class goes to 0. In total the hold lasts about 100 / step intervals: 20 at step 5, 34 at 3, 50 at 2, 100 at 1, instantly at 255. The class [9063] is read by the program arbiter 0x1EC1C (0x1EC62-0x1ECAA): classes 1, 2, 3 request codes 3, 4, 5 when the AGS points [91D6] are not above [0x70888] = 128, [0x70889] = 192, [0x7088A] = 255. The pair table 0x09A46 (code, priority) turns codes 3, 4, 5 into programs P4, P5, P6 with priority 11, and 0x1ED3C puts them into [87CC] (0x1EDC6). The shift-point matrices of these programs k00, k01, k02 are proven in the catalog (records 8192, 8193, 8194). Class 1 requests the program only at AGS points not above 128, this is the D range (in S the points are not below 129). Not proven: The duration of an increment of the counter [8BBA] is not expressed in ms (document 11 §13 also leaves the tick unknown), the hold is given in increments. The nature of the acceleration deficit (climb, trailer, wind) is not separated by code. The branch [9060] = absolute value of [8C76] into the 2D lookup 0x70210 and [9123] (read by 0x20740) and the second reader of the class 0x1A81A (automaton [907E], flag [907D], code 10 of the arbiter) are not worked out. The role of programs P4-P6 is not named in words, only their matrices are proven."
   },
   {
    "kind": "table",
-   "title": "Не расшифровано 70FD2 (1D8 8×1)",
-   "description": "Таблица из нарезки калибровки по признаку «оси строго возрастают» (tools/egs_tables.py scan). Ссылок из записей автомата и каталога нет, читателя в коде не искали. Роль не установлена.",
+   "title": "Множитель дефицита ускорения в процентах по байту 2 кадра DME2 0x329 (0x70FD2)",
+   "description": "Множитель дефицита ускорения в процентах по байту 2 кадра DME2 0x329. 1D8, 8 точек: ось [9156] 76, 91, 106, 126, 141, 156, 176, 206, значения 160, 140, 120, 110, 105, 100, 100, 85. Функция 0x10EF6-0x10F2C берёт [91DA] из этой кривой (0x10F1A-0x10F2C), если [9156] не ноль, не 0xFF (флаг [90A1]) и [9184] не ноль, иначе [91DA] = 100. [9156] это копия байта [83E0] (байт 2 буфера 0x83DE кадра DME2 0x329, 0x1CE4C). Дефицит ускорения [8C76] = ([8D10] - [8C78]) * [91DA] / 100 (0x10F2E-0x10F52). [8C78] это измеренное ускорение выходного вала: (скорость [8D18] сейчас - в начале окна) * 166 / сумма трёх длин окон [8236] (0x11198-0x111C2). [8D10] это ожидаемое ускорение: средний остаточный момент на выходе [8D0E], умноженный на байт 0x70A60[передача - 1] / 1000, плюс [0x70A5E] (0x111DE-0x1120E). Значит кривая усиливает или ослабляет дефицит ускорения: при малом значении байта 2 дефицит умножается до 1,6, при большом до 0,85. Функция 0x10FAE находит i как число порогов [9133] * [0x700C4+i] / 100 (6, 10, 11, 15, 18, 24, 255) ниже [8C76] (0x10FB4-0x10FF0) и по таблице 0x8E02 даёт класс [9063] 0..3: при заводском [9133] = 100 класс 1 начинается выше 10, класс 2 выше 15, класс 3 выше 24, при спаде класс держится по младшему полю таблицы (класс 1 до 6). Класс [9063] читает арбитр программ 0x1EC1C (0x1EC62-0x1ECAA): классы 1, 2, 3 запрашивают коды 3, 4, 5 при очках AGS [91D6] не выше [0x70888] = 128, [0x70889] = 192, [0x7088A] = 255. Таблица пар 0x09A46 (код, приоритет) переводит коды 3, 4, 5 в программы P4, P5, P6 с приоритетом 11, их 0x1ED3C кладёт в [87CC] (0x1EDC6). Матрицы точек переключения этих программ k00, k01, k02 доказаны в каталоге (записи 8192, 8193, 8194). Не доказано: Физический смысл байта 2 кадра DME2 (что именно измеряет мотор) в документах не назван, по коду это только вход кривой. Ветвь [9060] (0x115E0, 0x11736, 2D-поиск 0x70210, [9123] читает 0x20740) не прослежена. Масштаб [8C76] не переведён в единицы ускорения.",
    "categories": [
     15
    ],
-   "confidence": "unknown",
-   "proof": "форма: сканер",
+   "confidence": "proven",
+   "proof": "код: 0x10F1A 0x10F20 0x10F2C 0x10F40 0x10F52 копия байта 0x1CE4C, таблица пар 0x9A46, функция класса 0x10FAE (0x10FB8-0x11010), арбитр 0x1EC62-0x1ECAA, расчёт [8C78] 0x111C2 и [8D10] 0x1120E, матрицы каталога 8192-8194",
    "x": {
     "addr": 462804,
     "bits": 8,
@@ -75581,8 +75581,8 @@
     "units_en": "raw"
    },
    "uid": 9963,
-   "title_en": "Unknown 70FD2 (1D8 8×1)",
-   "description_en": "Shape proven (table header and axes, or pointer packing); role not established. Proof: shape from the scanner (axes strictly increasing)."
+   "title_en": "Acceleration deficit multiplier in percent by byte 2 of DME2 frame 0x329 (0x70FD2)",
+   "description_en": "Acceleration deficit multiplier in percent by byte 2 of the DME2 frame 0x329. 1D8, 8 points: axis [9156] 76, 91, 106, 126, 141, 156, 176, 206, values 160, 140, 120, 110, 105, 100, 100, 85. The function 0x10EF6-0x10F2C takes [91DA] from this curve (0x10F1A-0x10F2C) if [9156] is not zero, not 0xFF (flag [90A1]) and [9184] is not zero, otherwise [91DA] = 100. [9156] is a copy of the byte [83E0] (byte 2 of the buffer 0x83DE of the DME2 frame 0x329, 0x1CE4C). The acceleration deficit [8C76] = ([8D10] - [8C78]) * [91DA] / 100 (0x10F2E-0x10F52). [8C78] is the measured output shaft acceleration: (speed [8D18] now - at the start of the window) * 166 / the sum of three window lengths [8236] (0x11198-0x111C2). [8D10] is the expected acceleration: the mean residual torque at the output [8D0E] multiplied by the byte 0x70A60[gear - 1] / 1000, plus [0x70A5E] (0x111DE-0x1120E). So the curve amplifies or attenuates the acceleration deficit: at a small value of byte 2 the deficit is multiplied up to 1.6, at a large one up to 0.85. Function 0x10FAE finds i as the number of thresholds [9133] * [0x700C4+i] / 100 (6, 10, 11, 15, 18, 24, 255) below [8C76] (0x10FB4-0x10FF0) and, via table 0x8E02, gives the class [9063] 0..3: with the factory [9133] = 100, class 1 starts above 10, class 2 above 15, class 3 above 24, and on decay the class is held by the lower field of the table (class 1 down to 6). The class [9063] is read by the program arbiter 0x1EC1C (0x1EC62-0x1ECAA): classes 1, 2, 3 request codes 3, 4, 5 when the AGS points [91D6] are not above [0x70888] = 128, [0x70889] = 192, [0x7088A] = 255. The pair table 0x09A46 (code, priority) turns codes 3, 4, 5 into programs P4, P5, P6 with priority 11, and 0x1ED3C puts them into [87CC] (0x1EDC6). The shift-point matrices of these programs k00, k01, k02 are proven in the catalog (records 8192, 8193, 8194). Not proven: The physical meaning of byte 2 of the DME2 frame (what exactly the engine measures) is not named in the documents, by code it is only the input of the curve. The branch [9060] (0x115E0, 0x11736, 2D lookup 0x70210, [9123] is read by 0x20740) is not traced. The scale of [8C76] is not converted to acceleration units."
   }
  ],
  "categories_en": [

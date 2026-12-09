@@ -2,6 +2,24 @@
 
 Newest first. Each entry: date and title, then **EN** and **RU** with the same facts.
 
+## 2026-12-09: 19D0 and 20C0 catalogs proven by code
+
+**EN**
+
+- `catalog/gs8600_19d0.json`: 810 entries move to proven (897 of 921, was 87); before, 632 of them were carried over from XDF v2.1, 177 had only a shape and 1 was a hypothesis. Each one now has a description from code (what it does, units, how the code uses it, factory values, assumptions) and the proof chain with instruction addresses. One more entry moves from shape only to structure: who reads it and with what inputs is proven, the role is not.
+- 560 titles of 19D0 are rewritten from the code: 167 were "Не расшифровано", 235 said the field was not decoded or its meaning not proven, 104 had a name that the code shows to be wrong for that record. The other 54 are the gear acceptance timeouts in fields f05 and f06: their titles said "вверх" and "вниз", now they give the value of matrix 0x12FAA by which the code picks the field.
+- Fixed: 142 tables of the 19D0 shift records were laid out differently from how the code reads them. They now follow the code: the count word in front is skipped, 115 have 16-bit values and axes, 27 are arrays without an axis. The count words were checked against the factory 19D0 image.
+- `catalog/gs8604_20c0.json`: the last 36 shape-only entries are described, 33 proven and 3 by structure, in Russian and English; 16 of them got a title in place of "Не расшифровано", and 3 titles lost a repeated tag.
+- The four XDF files are rebuilt from the catalogs.
+
+**RU**
+
+- `catalog/gs8600_19d0.json`: 810 записей стали доказанными (897 из 921, было 87); до этого 632 из них были перенесены из XDF v2.1, у 177 была только форма, 1 была гипотезой. У каждой теперь описание по коду (что делает, единицы, как её использует код, заводские значения, допущения) и цепочка доказательства с адресами команд. Ещё одна запись перешла из «только форма» в «по структуре»: доказано, кто её читает и с какими входами, роль нет.
+- 560 заголовков 19D0 переписаны по коду: 167 были «Не расшифровано», в 235 поле значилось нерасшифрованным или его смысл недоказанным, у 104 название по коду не подходило к этой записи. Ещё 54 это таймауты признания передачи в полях f05 и f06: в заголовках стояло «вверх» и «вниз», теперь в них значение матрицы 0x12FAA, по которому код выбирает поле.
+- Исправлено: 142 таблицы записей автомата переключения 19D0 были разложены не так, как их читает код. Теперь как в коде: слово числа точек впереди пропущено, у 115 значения и оси 16-битные, 27 это массивы без оси. Слова числа точек сверены с заводским образом 19D0.
+- `catalog/gs8604_20c0.json`: описаны последние 36 записей, у которых была только форма, 33 доказаны и 3 по структуре, на русском и английском; 16 из них получили заголовок вместо «Не расшифровано», у 3 заголовков убран повторённый тег.
+- Четыре файла XDF пересобраны из каталогов.
+
 ## 2026-12-05: XDF files load in TunerPro
 
 **EN**
