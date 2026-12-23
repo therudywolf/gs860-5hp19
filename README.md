@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/wolf4x-dark-400.png">
-    <img src="assets/wolf4x-light-400.png" alt="WOLF4X" width="300">
-  </picture>
+  <img src="assets/readme/cover.png" width="720" alt="GS8.60 · Transmission · GS8.60.0 / GS8.60.4 · ZF 5HP19">
 </p>
 
 <h1 align="center">GS8.60.0 / GS8.60.4 · ZF 5HP19</h1>
