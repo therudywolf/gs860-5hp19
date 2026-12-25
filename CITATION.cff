@@ -11,9 +11,7 @@ authors:
     website: "https://rudywolf.ru"
 repository-code: "https://github.com/therudywolf/gs860-5hp19"
 url: "https://github.com/therudywolf/gs860-5hp19"
-license:
-  - Apache-2.0
-  - CC-BY-SA-4.0
+license: PolyForm-Noncommercial-1.0.0    # two files stay under Apache-2.0 until code of Jason King in them is rewritten: see NOTICE
 keywords:
   - bmw
   - bosch-gs860

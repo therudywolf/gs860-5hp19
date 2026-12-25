@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """
 make_xdf.py - TunerPro XDF files of this repository are generated from a catalog, never edited by hand.
-Part of the gs860-5hp19 repository by rudywolf. License: Apache-2.0 (LICENSE, NOTICE).
+Part of the gs860-5hp19 repository by rudywolf. License: Apache-2.0 (LICENSE-Apache-2.0, NOTICE), contains code of Jason King, see NOTICE.
 
 Usage:
   make_xdf.py build <catalog.json> <out_full.xdf> [--partial <out_partial.xdf>] [--en <out_full_en.xdf>]
@@ -35,7 +35,7 @@ English: entries may carry title_en and description_en; axes may carry units_en,
 may carry labels_en with exactly one English label per original label. The catalog may carry title_en,
 description_en and categories_en; "--en" falls back to RU text only where EN is missing.
 
-Licence: every XDF gets LICENCE_NOTE (CC BY-SA 4.0 and the credit line) at the end of its header
+Licence: every XDF gets LICENCE_NOTE (PolyForm Noncommercial 1.0.0 and the credit line) at the end of its header
 description and the repository link in its author field, so the credit travels with the file;
 "import" strips both again.
 
@@ -65,8 +65,8 @@ import xml.etree.ElementTree as ET
 
 REPO_URL = "https://github.com/therudywolf/gs860-5hp19"
 CREDIT = "rudywolf, " + REPO_URL
-LICENCE_NOTE = ("Licence / Лицензия: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ . "
-                "Credit / Автор: " + CREDIT + ". Keep this notice in copies and derived files and say what was "
+LICENCE_NOTE = ("Licence / Лицензия: PolyForm Noncommercial 1.0.0, https://polyformproject.org/licenses/noncommercial/1.0.0 . "
+                "Required Notice: Copyright (c) 2026 Rudy Wolf (https://github.com/therudywolf). Credit / Автор: " + CREDIT + ". Keep this notice in copies and derived files and say what was "
                 "changed / Сохраняйте это указание в копиях и производных файлах и указывайте, что изменено.")
 
 
